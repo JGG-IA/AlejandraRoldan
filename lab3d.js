@@ -163,6 +163,12 @@
     return { F, down, acc, dest, nb };
   }
 
+  const basinFn = (x, z) => {
+    const h = .075 * x * x + .17 * (5 - z) + .32 * Math.sin(x * .9 + 1) * Math.cos(z * .8) + .16 * Math.sin(x * 2.3 + z * 1.7)
+      + .08 * Math.cos(x * 3.7 - z * 2.9) + .05 * Math.sin(x * 6.1 + z * 5.3);
+    const e = Math.max(Math.abs(x), Math.abs(z)) / 5, out = Math.exp(-(x * x) / 1.2) * Math.max(0, (z - 3.5) / 1.5);
+    return h + Math.pow(e, 8) * 1.4 * (1 - out * .95);
+  };
   const riv = z => 1.3 * Math.sin(z * 0.55 + 0.5);
   const valleyFn = (x, z) => {
     const dx = x - riv(z);
@@ -271,12 +277,7 @@
      ========================================================= */
   function sceneCuenca() {
     const group = new T.Group();
-    const g = makeGrid(96, 10, (x, z) => {
-      let h = .075 * x * x + .17 * (5 - z) + .32 * Math.sin(x * .9 + 1) * Math.cos(z * .8) + .16 * Math.sin(x * 2.3 + z * 1.7)
-        + .08 * Math.cos(x * 3.7 - z * 2.9) + .05 * Math.sin(x * 6.1 + z * 5.3);
-      const e = Math.max(Math.abs(x), Math.abs(z)) / 5, out = Math.exp(-(x * x) / 1.2) * Math.max(0, (z - 3.5) / 1.5);
-      return h + Math.pow(e, 8) * 1.4 * (1 - out * .95);
-    });
+    const g = makeGrid(96, 10, basinFn);
     const vs = .75, N = g.N, H = g.H, span = g.mx - g.mn, hy = hydro(g);
     // salida = borde con mayor acumulación
     let outlet = 0, best = -1;
@@ -490,7 +491,7 @@
   /* =========================================================
      ESCENA 4 · Informes técnicos
      ========================================================= */
-  function drawPage(idx) {
+  function drawPage(idx, v = {}) {
     const W = 600, Hh = 848, c = document.createElement('canvas'); c.width = W; c.height = Hh;
     const x = c.getContext('2d');
     const ink = '#06213a', teal = '#1aa7a3', grey = '#c9d5dc';
@@ -514,9 +515,9 @@
         x.lineTo(W, Hh); x.lineTo(0, Hh); x.closePath(); x.fillStyle = `rgba(47,212,208,${.08 + w * .05})`; x.fill();
       }
       x.fillStyle = '#2fd4d0'; x.beginPath(); x.moveTo(80, 120); x.bezierCurveTo(80, 120, 50, 160, 50, 178); x.arc(80, 178, 30, Math.PI, 0, true); x.bezierCurveTo(110, 160, 80, 120, 80, 120); x.fill();
-      x.fillStyle = '#2fd4d0'; x.font = '600 16px Manrope'; x.fillText('INFORME TÉCNICO', 50, 290);
+      x.fillStyle = '#2fd4d0'; x.font = '600 16px Manrope'; x.fillText(v.kind || 'INFORME TÉCNICO', 50, 290);
       x.fillStyle = '#e8f4f8'; x.font = '400 46px Fraunces, serif';
-      ['Estudio hidrológico', 'e hidráulico', 'de la cuenca'].forEach((s, i) => x.fillText(s, 50, 350 + i * 56));
+      (v.cover || ['Estudio hidrológico', 'e hidráulico', 'de la cuenca']).forEach((s, i) => x.fillText(s, 50, 350 + i * 56));
       x.fillStyle = '#8fb3c4'; x.font = '500 18px Manrope'; x.fillText('Ingeniería hídrica · Alejandra Roldán', 50, 540);
       x.fillText('Versión 1.0', 50, 568);
       return c;
@@ -586,11 +587,11 @@
     x.font = '13px Manrope'; x.fillStyle = '#5b7685'; x.fillText('Alejandra Roldán · Ingeniería Civil', 330, 782);
     return c;
   }
-  function sceneInformes() {
+  function sceneInformes(v = {}) {
     const group = new T.Group();
     const edge = new T.MeshStandardMaterial({ color: 0xdfe8ee });
     const pages = [0, 1, 2, 3, 4].map(i => {
-      const tex = new T.CanvasTexture(drawPage(i)); tex.anisotropy = 8;
+      const tex = new T.CanvasTexture(drawPage(i, v)); tex.anisotropy = 8;
       const front = new T.MeshStandardMaterial({ map: tex, roughness: .75 });
       const back = new T.MeshStandardMaterial({ color: 0xcfdbe2, roughness: .9 });
       const m = new T.Mesh(new T.BoxGeometry(2.4, 3.39, .025), [edge, edge, edge, edge, front, back]);
@@ -712,13 +713,9 @@
     };
   }
 
-  /* =========================================================
-     Catálogo de escenas
-     ========================================================= */
-  const SCENES = [
-    {
-      title: 'Procesamiento de información topográfica', make: sceneTopo,
-      desc: 'Convierto levantamientos con dron, LiDAR o estación total en un terreno digital listo para modelar y diseñar.',
+  /* ---------- metadatos de las escenas detalladas ---------- */
+  const META = {
+    topo: {
       can: ['Depurar y clasificar nubes de puntos', 'Generar modelos digitales de terreno (MDT)', 'Trazar curvas de nivel a la escala del proyecto', 'Extraer perfiles y secciones transversales para la modelación hidráulica'],
       stages: [
         ['Levantamiento', 'El dron barre el terreno y registra miles de puntos con coordenadas y cota: la nube de puntos.'],
@@ -726,9 +723,7 @@
         ['Curvas de nivel', 'Del modelo salen las curvas de nivel: intermedias y curvas índice cada cinco intervalos.'],
         ['Secciones', 'Cortes transversales del cauce que alimentan los modelos hidráulicos 1D y 2D.']]
     },
-    {
-      title: 'Delimitación y caracterización de cuencas con SIG', make: sceneCuenca, star: true,
-      desc: 'A partir del modelo de elevación, el SIG sigue el camino que tomaría cada gota de lluvia y dibuja la cuenca completa con sus parámetros.',
+    cuenca: {
       can: ['Delimitar la cuenca y su divisoria de aguas', 'Calcular dirección y acumulación de flujo', 'Extraer la red de drenaje y el cauce principal', 'Obtener parámetros morfométricos: área, perímetro, pendiente, forma'],
       stages: [
         ['Modelo de elevación', 'Todo empieza con un modelo digital de elevación: cada celda conoce su altura.'],
@@ -736,9 +731,7 @@
         ['Red de drenaje', 'Donde se acumula el flujo de muchas celdas nace un cauce. Aparece la red de drenaje y el cauce principal.'],
         ['Cuenca y parámetros', 'Todas las celdas que drenan al mismo punto de cierre forman la cuenca. De ella se calculan sus parámetros.']]
     },
-    {
-      title: 'Mapas temáticos hidrológicos e hidráulicos', make: sceneMapas,
-      desc: 'Cada capa cuenta una parte de la historia del territorio. Superpuestas, explican cómo y por dónde se mueve el agua.',
+    mapas: {
       can: ['Mapas de elevación y pendientes', 'Cobertura y uso del suelo', 'Zonificación de amenaza por inundación', 'Cartografía lista para estudios y licenciamiento'],
       stages: [
         ['Capas superpuestas', 'Un SIG organiza la información en capas que comparten el mismo terreno y las mismas coordenadas.'],
@@ -747,9 +740,7 @@
         ['Uso del suelo', 'La cobertura define cuánta lluvia se infiltra y cuánta escurre (coeficientes y números de curva).'],
         ['Amenaza por inundación', 'Cruzando hidrología e hidráulica se zonifica la amenaza alta, media y baja cerca del cauce.']]
     },
-    {
-      title: 'Elaboración de informes técnicos', make: sceneInformes,
-      desc: 'Todo el análisis, organizado en un documento claro que se puede revisar, aprobar y construir.',
+    informe: {
       can: ['Memorias de cálculo trazables', 'Figuras, tablas y planos integrados', 'Conclusiones y recomendaciones accionables', 'Documentos para entidades y autoridades ambientales'],
       stages: [
         ['Portada', 'Identificación del proyecto, alcance y versión del documento.'],
@@ -758,9 +749,7 @@
         ['Planos', 'Planos con rótulo, escala y norte, listos para revisión y obra.'],
         ['Conclusiones', 'Hallazgos claros y recomendaciones concretas, con firma responsable.']]
     },
-    {
-      title: 'Presupuestos de obras hidráulicas', make: scenePresupuesto,
-      desc: 'Del diseño al costo: cada metro cúbico se mide directamente sobre el modelo de la obra.',
+    presupuesto: {
       can: ['Cuantificación de cantidades de obra por actividad', 'Análisis de precios unitarios (APU)', 'Presupuesto por capítulos y cronograma', 'Comparación económica de alternativas'],
       stages: [
         ['Trazado', 'Tramo de 100 m de canal trapezoidal: base 1.2 m, profundidad 0.9 m y taludes 1:1.'],
@@ -770,120 +759,12 @@
         ['Enrocado', 'Protección en la descarga para disipar energía y evitar socavación.'],
         ['Presupuesto', 'Cantidades × precios unitarios (APU) = presupuesto por capítulos, listo para contratar.']]
     }
-  ];
+  };
 
-  /* =========================================================
-     Motor
-     ========================================================= */
-  const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  host.appendChild(renderer.domElement);
-  const scene = new T.Scene();
-  scene.fog = new T.Fog(0x03101c, 22, 44);
-  const camera = new T.PerspectiveCamera(38, 1, .1, 120);
-  camera.position.set(12, 9, 12);
-  const controls = new T.OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: true, dampingFactor: .08, enablePan: false, minDistance: 5, maxDistance: 32, maxPolarAngle: Math.PI * .49, autoRotateSpeed: .55 });
-  scene.add(new T.HemisphereLight(0xc9fbf6, 0x03101c, .6));
-  const sun = new T.DirectionalLight(0xffffff, .85); sun.position.set(6, 10, 5); scene.add(sun);
-  const rim = new T.PointLight(AQUA, .8, 30); rim.position.set(-8, 4, -6); scene.add(rim);
-  const root = new T.Group(); scene.add(root);
-
-  const $ = id => document.getElementById(id);
-  const listEl = $('labList'), stepsEl = $('labSteps');
-  let cur = null, idx = -1, stage = 0, auto = true, autoT = 0, tween = null;
-  const STAGE_TIME = 6.5;
-
-  SCENES.forEach((S, i) => {
-    const b = document.createElement('button');
-    b.className = 'lab-tab'; b.type = 'button';
-    b.innerHTML = `<span class="k">${String(i + 1).padStart(2, '0')}</span><span>${S.title}</span>${S.star ? '<i>Destacado</i>' : ''}`;
-    b.onclick = () => open(i);
-    listEl.appendChild(b);
-  });
-
-  function dispose(o) {
-    o.traverse(n => {
-      if (n.geometry) n.geometry.dispose();
-      const m = n.material; if (!m) return;
-      (Array.isArray(m) ? m : [m]).forEach(mm => { if (mm.map && !mm.map.__keep) mm.map.dispose(); mm.dispose(); });
-    });
-  }
-
-  function open(i) {
-    if (i === idx) return;
-    idx = i;
-    if (cur) { root.remove(cur.group); dispose(cur.group); }
-    const S = SCENES[i];
-    cur = S.make(); root.add(cur.group);
-    controls.autoRotate = cur.autoRotate !== false;
-    tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: new T.Vector3(...cur.cam.pos), toT: new T.Vector3(...cur.cam.target) };
-    [...listEl.children].forEach((b, k) => b.classList.toggle('active', k === i));
-    $('labNum').textContent = 'Servicio ' + String(i + 1).padStart(2, '0') + ' de ' + SCENES.length;
-    $('labTitle').textContent = S.title;
-    $('labDesc').textContent = S.desc;
-    $('labCan').innerHTML = S.can.map(c => `<li>${c}</li>`).join('');
-    stepsEl.innerHTML = '';
-    S.stages.forEach(([name], k) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'lab-step';
-      b.innerHTML = `<span>${k + 1}</span>${name}<i></i>`;
-      b.onclick = () => { setAuto(false); setStage(k); };
-      stepsEl.appendChild(b);
-    });
-    autoT = 0; setStage(0);
-  }
-
-  function setStage(s) {
-    stage = s; autoT = 0;
-    cur.set(s);
-    const S = SCENES[idx];
-    [...stepsEl.children].forEach((b, k) => { b.classList.toggle('active', k === s); b.classList.toggle('done', k < s); b.querySelector('i').style.width = '0'; });
-    const cap = $('labCaption'); cap.classList.remove('show'); void cap.offsetWidth;
-    cap.innerHTML = `<b>${S.stages[s][0]}</b>${S.stages[s][1]}`; cap.classList.add('show');
-    const lg = cur.legend ? cur.legend(s) : null;
-    $('labLegend').innerHTML = lg ? lg.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('') : '';
-    const st = cur.stats ? cur.stats(s) : null, box = $('labStats');
-    if (!st) box.innerHTML = '';
-    else if (st.table) {
-      box.innerHTML = `<table><thead><tr><th>Ítem</th><th>Und.</th><th>Cantidad</th></tr></thead><tbody>${st.table.map((r, k) =>
-        `<tr class="${st.hi === 9 || st.hi === k ? 'hi' : ''}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table>
-        <p class="lab-note">${st.hi === 9 ? 'Cantidades × APU de la región y fecha = presupuesto de obra.' : 'Cantidades ilustrativas para un tramo de 100 m.'}</p>`;
-    } else box.innerHTML = `<div class="lab-kpis">${st.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="lab-note">Valores calculados sobre un terreno ilustrativo.</p>`;
-  }
-
-  function setAuto(v) { auto = v; $('labPlay').classList.toggle('paused', !v); $('labPlay').setAttribute('aria-label', v ? 'Pausar recorrido' : 'Reproducir recorrido'); }
-  $('labPlay').onclick = () => { setAuto(!auto); autoT = 0; };
-  renderer.domElement.addEventListener('pointerdown', () => { controls.autoRotate = false; });
-
-  function resize() {
-    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
-    renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = w < 600 ? 50 : 38; camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(host); resize();
-
-  let visible = false, last = performance.now(), time = 0;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && idx < 0) open(1); }, { threshold: .05 }).observe(host);
-
-  (function loop(now) {
-    requestAnimationFrame(loop);
-    const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (!visible || !cur) return;
-    time += dt;
-    if (tween) {
-      tween.t = Math.min(1, tween.t + dt / 1.4); const k = ease(tween.t);
-      camera.position.lerpVectors(tween.fromP, tween.toP, k); controls.target.lerpVectors(tween.fromT, tween.toT, k);
-      if (tween.t >= 1) tween = null;
-    }
-    if (auto) {
-      autoT += dt;
-      const active = stepsEl.children[stage]; if (active) active.querySelector('i').style.width = Math.min(100, autoT / STAGE_TIME * 100) + '%';
-      if (autoT > STAGE_TIME) setStage((stage + 1) % SCENES[idx].stages.length);
-    }
-    cur.update(time, dt);
-    controls.update();
-    renderer.render(scene, camera);
-  })(last);
-
-  window.LAB3D = { open: i => { if (idx < 0) visible = true; open(i); } };
+  window.L3 = {
+    T, AQUA, FOAM, SUN, col, ap, clamp, ease, ramp, R, HYPSO, HYPSO_DARK, LIDAR, ELEV, SLOPE, DOT,
+    makeGrid, sampleH, terrainGeo, paint, skirt, contours, lineSeg, label, hydro, riv, valleyFn, basinFn, drawPage,
+    F: { topo: sceneTopo, cuenca: sceneCuenca, mapas: sceneMapas, informe: sceneInformes, presupuesto: scenePresupuesto },
+    META
+  };
 })();

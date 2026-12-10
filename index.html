@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alejandra Roldán · Ingeniería Hídrica</title>
 <meta name="description" content="Alejandra Roldán — Ingeniería Civil, Hidrología, Hidráulica y Gestión de Recursos Hídricos.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="theme-color" content="#03101c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -92,6 +95,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .scroll-hint i{width:2px;height:44px;background:linear-gradient(var(--aqua),transparent);animation:drip 1.8s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* ---------- PARALLAX ---------- */
+.px-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.px{position:absolute;will-change:transform}
+.px.topo{width:min(620px,70vw);right:-6%;top:8%;opacity:.22}
+.px.drop{fill:var(--aqua);filter:drop-shadow(0 0 18px rgba(47,212,208,.55))}
+.px.drop.d1{width:34px;right:22%;top:24%;opacity:.8}
+.px.drop.d2{width:20px;right:8%;top:58%;opacity:.5}
+.px.drop.d3{width:52px;right:36%;top:66%;opacity:.35;fill:var(--foam)}
+.px.ring{width:160px;left:58%;top:12%;opacity:.25}
+.px.grid-dots{width:420px;height:300px;left:-60px;bottom:120px;opacity:.35;background-image:radial-gradient(circle,rgba(201,251,246,.55) 1.2px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse,#000 30%,transparent 72%)}
+.hero-inner{will-change:transform,opacity}
+.waves .w1,.waves .w2,.waves .w3{will-change:transform}
+.pxs{will-change:transform}
+@media (max-width:700px){.px.topo{width:90vw;right:-30%;opacity:.14}.px.ring{display:none}}
+
 /* ---------- WATER GAUGE ---------- */
 .gauge{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;color:var(--muted);letter-spacing:.12em}
 .gauge .tube{width:14px;height:200px;border:1px solid var(--line);border-radius:10px;position:relative;overflow:hidden;background:rgba(255,255,255,.03)}
@@ -167,6 +185,12 @@ mark{background:rgba(255,180,84,.25);color:var(--sun);border-radius:4px;padding:
 .lab-tab:hover{color:var(--ink);border-color:rgba(47,212,208,.4)}
 .lab-tab.active{color:var(--abyss);background:var(--aqua);border-color:var(--aqua)}
 .lab-tab.active .k{color:var(--abyss);opacity:1}
+.lab-svc-row{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(47,212,208,.3) transparent;scroll-snap-type:x proximity}
+.lab-svc{flex:none;max-width:290px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font:500 .8rem/1.25 "Manrope",sans-serif;text-align:left;cursor:pointer;transition:.3s;scroll-snap-align:start}
+.lab-svc span{font-family:"Fraunces",serif;color:var(--aqua);opacity:.7}
+.lab-svc i{font-style:normal;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(255,180,84,.15);color:var(--sun)}
+.lab-svc:hover{color:var(--ink);border-color:rgba(47,212,208,.4)}
+.lab-svc.active{color:var(--ink);border-color:var(--aqua);background:rgba(47,212,208,.12)}
 .lab{display:grid;grid-template-columns:1fr 390px;gap:22px;margin-top:22px}
 .lab-view{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#0b2d47,#03101c 72%);min-height:600px}
 #lab3dCanvas{position:absolute;inset:0;cursor:grab}
@@ -215,26 +239,6 @@ mark{background:rgba(255,180,84,.25);color:var(--sun);border-radius:4px;padding:
 .lab-note{font-size:.74rem;color:var(--muted);margin-top:8px}
 @media (max-width:1000px){.lab{grid-template-columns:1fr}.lab-view{min-height:480px}}
 @media (max-width:700px){.lab-view{min-height:420px}.lab-legend{top:auto;bottom:70px;right:12px;font-size:.7rem}.lab-hint{display:none}.lab-tab{font-size:.8rem}}
-
-/* ---------- SIMULATOR ---------- */
-#simulador{background:linear-gradient(var(--abyss),var(--deep))}
-.sim{display:grid;grid-template-columns:380px 1fr;gap:28px;margin-top:50px;align-items:stretch}
-.controls{border:1px solid var(--line);border-radius:28px;padding:32px;background:var(--card);display:flex;flex-direction:column;gap:28px}
-.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:12px}
-.ctrl label b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--aqua) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--foam);border:4px solid var(--aqua);box-shadow:0 0 0 6px rgba(47,212,208,.15);transition:box-shadow .3s}
-input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 10px rgba(47,212,208,.2)}
-input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--foam);border:4px solid var(--aqua)}
-.formula{font-family:"Fraunces",serif;font-style:italic;font-size:1.05rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:20px}
-.formula small{display:block;font-family:"Manrope";font-style:normal;font-size:.78rem;margin-top:6px}
-.chart{border:1px solid var(--line);border-radius:28px;padding:28px;background:var(--card);display:flex;flex-direction:column;min-height:440px}
-.readout{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:12px}
-.readout div span{display:block;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.readout .big{font-family:"Fraunces",serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:300;color:var(--foam);line-height:1.1;font-variant-numeric:tabular-nums}
-.readout .big small{font-size:.4em;color:var(--aqua);margin-left:6px}
-#hydro{width:100%;flex:1;min-height:260px}
-.disclaimer{font-size:.75rem;color:var(--muted);margin-top:10px}
 
 /* ---------- SECTORS ---------- */
 #sectores{background:var(--deep);overflow:hidden}
@@ -325,7 +329,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a href="#ciclo">Enfoque</a>
       <a href="#servicios">Servicios</a>
       <a href="#lab3d">3D</a>
-      <a href="#simulador">Simulador</a>
       <a href="#sectores">Sectores</a>
       <a href="#contacto">Contacto</a>
     </div>
@@ -344,8 +347,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <!-- HERO -->
 <header id="hero" class="hero">
   <canvas id="rain"></canvas>
-  <div class="hero-glow"></div>
-  <div class="wrap hero-inner">
+  <div class="hero-glow" data-depth="0.6"></div>
+  <div class="px-layer" aria-hidden="true">
+    <svg class="px topo" data-speed="0.25" data-depth="1.4" viewBox="0 0 600 600"><g fill="none" stroke="#2fd4d0" stroke-width="1.2">
+      <path d="M300 80c120 0 220 80 220 210s-90 230-220 230S80 430 80 300 180 80 300 80z"/>
+      <path d="M300 130c95 0 175 65 175 165s-70 180-175 180S125 400 125 300s80-170 175-170z" opacity=".8"/>
+      <path d="M305 180c70 0 125 50 125 120s-55 130-130 130-120-60-120-125 55-125 125-125z" opacity=".65"/>
+      <path d="M300 230c45 0 80 30 80 72s-35 80-82 80-75-35-75-78 32-74 77-74z" opacity=".5"/>
+      <path d="M300 275c18 0 30 12 30 28s-14 30-31 30-28-13-28-29 12-29 29-29z" opacity=".4"/></g></svg>
+    <svg class="px drop d1" data-speed="0.55" data-depth="2.6" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
+    <svg class="px drop d2" data-speed="0.35" data-depth="1.8" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
+    <svg class="px drop d3" data-speed="0.75" data-depth="3.2" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
+    <svg class="px ring r1" data-speed="0.45" data-depth="2.2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9fbf6" stroke-width="1"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c9fbf6" stroke-width="1" opacity=".6"/></svg>
+    <div class="px grid-dots" data-speed="0.15" data-depth="0.8"></div>
+  </div>
+  <div class="wrap hero-inner" data-speed="-0.18">
     <div class="tags">
       <span class="tag">Ingeniería Civil</span><span class="tag">Hidrología</span><span class="tag">Hidráulica</span><span class="tag">Gestión de Recursos Hídricos</span>
     </div>
@@ -358,7 +374,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="hero-cta">
       <a href="#servicios" class="btn btn-primary">Explorar servicios
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      <a href="#simulador" class="btn btn-ghost">Probar el simulador</a>
+      <a href="#lab3d" class="btn btn-ghost">Ver servicios en 3D</a>
     </div>
   </div>
   <svg class="waves" viewBox="0 0 2880 180" preserveAspectRatio="none">
@@ -440,8 +456,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="eyebrow reveal">Laboratorio 3D</div>
     <h2 class="title reveal d1">Los servicios,<br><em>en tres dimensiones.</em></h2>
-    <p class="reveal d2" style="color:var(--muted);max-width:640px">Elige un servicio y recorre paso a paso lo que se hace. Gira, acerca y explora cada modelo.</p>
+    <p class="reveal d2" style="color:var(--muted);max-width:640px">Los 101 servicios tienen su propio modelo. Elige una línea, luego un servicio, y recorre paso a paso lo que se hace. Gira, acerca y explora.</p>
     <div class="lab-tabs reveal d2" id="labList"></div>
+    <div class="lab-svc-row reveal d2" id="labSvc"></div>
     <div class="lab reveal d3">
       <div class="lab-view">
         <div id="lab3dCanvas"></div>
@@ -463,42 +480,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="lab-stats" id="labStats"></div>
         <div class="lab-can"><h4>Qué se puede hacer</h4><ul id="labCan"></ul></div>
       </aside>
-    </div>
-  </div>
-</section>
-
-<!-- SIMULADOR -->
-<section id="simulador">
-  <div class="wrap">
-    <div class="eyebrow reveal">Interactivo</div>
-    <h2 class="title reveal d1">Juega con la <em>tormenta.</em></h2>
-    <p class="reveal d2" style="color:var(--muted);max-width:640px">Mueve los controles y observa cómo cambia el caudal pico de una cuenca pequeña con el método racional. Así empieza el dimensionamiento de un canal, una alcantarilla o una cuneta.</p>
-    <div class="sim reveal d2">
-      <div class="controls">
-        <div class="ctrl">
-          <label>Intensidad de lluvia <b><span id="vI">60</span> mm/h</b></label>
-          <input type="range" id="rI" min="5" max="200" value="60">
-        </div>
-        <div class="ctrl">
-          <label>Área de la cuenca <b><span id="vA">2.5</span> km²</b></label>
-          <input type="range" id="rA" min="0.1" max="10" step="0.1" value="2.5">
-        </div>
-        <div class="ctrl">
-          <label>Coeficiente de escorrentía C <b><span id="vC">0.45</span></b></label>
-          <input type="range" id="rC" min="0.05" max="0.95" step="0.01" value="0.45">
-        </div>
-        <div class="formula">Q = C · i · A / 3.6
-          <small>Q en m³/s · i en mm/h · A en km². C bajo ≈ bosque, C alto ≈ superficies impermeables.</small>
-        </div>
-      </div>
-      <div class="chart">
-        <div class="readout">
-          <div><span>Caudal pico</span><div class="big" id="qOut">0<small>m³/s</small></div></div>
-          <div><span>Tipo de terreno</span><div class="big" id="cOut" style="font-size:clamp(1.4rem,2.6vw,2rem);padding-top:14px">Mixto</div></div>
-        </div>
-        <svg id="hydro" viewBox="0 0 600 280" preserveAspectRatio="none"></svg>
-        <p class="disclaimer">Hidrograma ilustrativo con fines divulgativos. Un estudio real incorpora tiempo de concentración, información local y modelación calibrada.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -585,15 +566,10 @@ const LINES = [
   i:["Procesamiento de información topográfica para estudios hidráulicos","Delimitación y caracterización de cuencas mediante herramientas SIG","Mapas temáticos hidrológicos e hidráulicos","Elaboración de memorias de cálculo","Elaboración de informes técnicos","Elaboración de criterios y bases de diseño","Presupuestos de obras hidráulicas","Cuantificación de cantidades de obra","Elaboración y revisión de planos hidráulicos","Documentación técnica para estudios ambientales y licenciamiento"]}
 ];
 
-/* servicios con escena 3D */
-const LAB_MAP={
- "Procesamiento de información topográfica para estudios hidráulicos":0,
- "Delimitación y caracterización de cuencas mediante herramientas SIG":1,
- "Mapas temáticos hidrológicos e hidráulicos":2,
- "Elaboración de informes técnicos":3,
- "Presupuestos de obras hidráulicas":4
-};
-const b3d=x=>LAB_MAP[x]!=null?`<button class="b3d" type="button" data-lab="${LAB_MAP[x]}">VER EN 3D</button>`:'';
+/* todos los servicios tienen escena 3D: índice plano línea/servicio */
+window.LINES_DATA=LINES;
+const OFF=LINES.map((_,i)=>LINES.slice(0,i).reduce((a,l)=>a+l.i.length,0));
+const b3d=(li,k)=>`<button class="b3d" type="button" data-lab="${OFF[li]+k}">VER EN 3D</button>`;
 
 /* ================= SERVICES EXPLORER ================= */
 const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel'), search=document.getElementById('search');
@@ -622,16 +598,16 @@ function renderTabs(q){
 function renderPanel(){
   const q=search.value.trim();
   if(q){
-    const hits=[];LINES.forEach((L,idx)=>L.i.forEach(x=>{if(norm(x).includes(norm(q)))hits.push({x,idx})}));
+    const hits=[];LINES.forEach((L,idx)=>L.i.forEach((x,k)=>{if(norm(x).includes(norm(q)))hits.push({x,idx,k})}));
     panel.innerHTML=`<div class="bigk">?</div><h3>Resultados para “${q.replace(/</g,'&lt;')}”</h3>
       <p class="results-note">${hits.length} servicio${hits.length===1?'':'s'} encontrado${hits.length===1?'':'s'}</p>
-      ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span>${b3d(h.x)}</li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
+      ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span>${b3d(h.idx,h.k)}</li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
     return;
   }
   const L=LINES[active];
   panel.innerHTML=`<div class="bigk">${pad(active+1)}</div><div class="eyebrow">Línea ${pad(active+1)} · ${L.i.length} servicios</div>
    <h3 style="margin-top:10px">${L.t}</h3><p class="desc">${L.d}</p>
-   <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*45}ms"><span>${x}</span>${b3d(x)}</li>`).join('')}</ul>`;
+   <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*45}ms"><span>${x}</span>${b3d(active,k)}</li>`).join('')}</ul>`;
 }
 panel.addEventListener('click',e=>{
   const b=e.target.closest('[data-lab]');if(!b)return;
@@ -709,43 +685,43 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
 
-/* ================= SIMULATOR ================= */
+/* ================= PARALLAX ================= */
 (()=>{
-  const rI=document.getElementById('rI'),rA=document.getElementById('rA'),rC=document.getElementById('rC');
-  const svg=document.getElementById('hydro'),qOut=document.getElementById('qOut'),cOut=document.getElementById('cOut');
-  const W=600,H=280,P={l:44,r:14,t:16,b:30};
-  let shown=0,target=0,anim;
-  function terrain(c){return c<.2?'Bosque denso':c<.35?'Pastos y cultivos':c<.55?'Mixto / suburbano':c<.75?'Urbano':'Pavimento / roca'}
-  function setP(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
-  function draw(Qp,A){
-    const tp=0.35+Math.sqrt(A)*0.55; // h, ilustrativo
-    const tmax=tp*5, m=3.7, ymax=Math.max(10,Math.ceil(Qp*1.25/10)*10);
-    const sx=t=>P.l+t/tmax*(W-P.l-P.r), sy=q=>H-P.b-q/ymax*(H-P.t-P.b);
-    let pts=[];for(let k=0;k<=120;k++){const t=k/120*tmax;const q=Qp*Math.pow((t/tp)*Math.exp(1-t/tp),m);pts.push([sx(t),sy(q)])}
-    const line='M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' L');
-    let grid='';for(let k=0;k<=4;k++){const q=ymax*k/4,y=sy(q);grid+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="rgba(201,251,246,.08)"/><text x="${P.l-8}" y="${y+4}" fill="#8fb3c4" font-size="11" text-anchor="end">${q%1?q.toFixed(1):q}</text>`}
-    for(let k=0;k<=5;k++){const t=tmax*k/5;grid+=`<text x="${sx(t)}" y="${H-10}" fill="#8fb3c4" font-size="11" text-anchor="middle">${t.toFixed(1)} h</text>`}
-    // rain bars (hyetograph) at top
-    let bars='';const nb=8;for(let k=0;k<nb;k++){const t0=k*(tp*1.1/nb);const h=10+ (+rI.value)/200*40*Math.sin(Math.PI*(k+.5)/nb);bars+=`<rect x="${sx(t0)+1}" y="${P.t}" width="${(W-P.l-P.r)/tmax*tp*1.1/nb-2}" height="${h}" rx="2" fill="rgba(47,212,208,.25)"/>`}
-    svg.innerHTML=`<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fd4d0" stop-opacity=".55"/><stop offset="1" stop-color="#2fd4d0" stop-opacity="0"/></linearGradient></defs>
-      ${grid}${bars}
-      <path d="${line} L${sx(tmax)},${sy(0)} L${sx(0)},${sy(0)}Z" fill="url(#hg)"/>
-      <path d="${line}" fill="none" stroke="#c9fbf6" stroke-width="2.5" stroke-linejoin="round"/>
-      <line x1="${sx(tp)}" x2="${sx(tp)}" y1="${sy(Qp)}" y2="${sy(0)}" stroke="#ffb454" stroke-dasharray="4 4"/>
-      <circle cx="${sx(tp)}" cy="${sy(Qp)}" r="6" fill="#ffb454"><animate attributeName="r" values="5;9;5" dur="1.6s" repeatCount="indefinite"/></circle>
-      <text x="${sx(tp)+10}" y="${sy(Qp)-8}" fill="#ffb454" font-size="12">Qp</text>
-      <text x="${P.l}" y="${P.t-4}" fill="#8fb3c4" font-size="10">m³/s</text>`;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hero=document.getElementById('hero');
+  const layers=[...hero.querySelectorAll('[data-speed],[data-depth]')];
+  const waves=[...hero.querySelectorAll('.waves')];
+  // elementos de las secciones que se desplazan a distinto ritmo
+  const sec=[
+    ...[...document.querySelectorAll('section h2.title')].map(e=>[e,-.06]),
+    ...[...document.querySelectorAll('.step')].map((e,i)=>[e,.04*((i%3)-1)]),
+    ...[...document.querySelectorAll('.sector')].map((e,i)=>[e,i%2?.07:-.05]),
+    [document.querySelector('.marquee'),.12],[document.querySelector('#contacto .bigtxt'),-.1],[document.querySelector('.ripples'),.25]
+  ].filter(([e])=>e);
+  sec.forEach(([e])=>e.classList.add('pxs'));
+  let mx=0,my=0,cmx=0,cmy=0,ticking=false;
+  hero.addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);});
+  hero.addEventListener('mouseleave',()=>{mx=my=0;});
+  function frame(){
+    const y=scrollY,vh=innerHeight;
+    cmx+=(mx-cmx)*.08;cmy+=(my-cmy)*.08;
+    if(y<vh*1.2){
+      layers.forEach(el=>{
+        const sp=+(el.dataset.speed||0),dp=+(el.dataset.depth||0);
+        let t=`translate3d(${(-cmx*dp*22).toFixed(1)}px,${(y*sp-cmy*dp*22).toFixed(1)}px,0)`;
+        if(el.classList.contains('hero-inner')){el.style.opacity=Math.max(0,1-y/(vh*.75)).toFixed(3);}
+        el.style.transform=t;
+      });
+      waves.forEach(w=>w.style.transform=`translate3d(0,${(-y*.12).toFixed(1)}px,0)`);
+    }
+    sec.forEach(([el,sp])=>{
+      const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+      const off=(r.top+r.height/2-vh/2)*sp;
+      el.style.translate=`0 ${off.toFixed(1)}px`;
+    });
+    requestAnimationFrame(frame);
   }
-  function update(){
-    const i=+rI.value,A=+rA.value,C=+rC.value;
-    document.getElementById('vI').textContent=i;document.getElementById('vA').textContent=A.toFixed(1);document.getElementById('vC').textContent=C.toFixed(2);
-    [rI,rA,rC].forEach(setP);
-    target=C*i*A/3.6;cOut.textContent=terrain(C);
-    draw(target,A);
-    cancelAnimationFrame(anim);
-    (function f(){shown+=(target-shown)*.15;qOut.innerHTML=shown.toFixed(shown<10?2:1)+'<small>m³/s</small>';if(Math.abs(target-shown)>.005)anim=requestAnimationFrame(f);else qOut.innerHTML=target.toFixed(target<10?2:1)+'<small>m³/s</small>'})();
-  }
-  [rI,rA,rC].forEach(r=>r.addEventListener('input',update));update();
+  requestAnimationFrame(frame);
 })();
 
 /* ================= MICRO-INTERACTIONS ================= */
@@ -764,5 +740,11 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="lab3d.js"></script>
+<script src="lab3d-kit.js"></script>
+<script src="lab3d-graficos.js"></script>
+<script src="lab3d-rios.js"></script>
+<script src="lab3d-obras.js"></script>
+<script src="lab3d-docs.js"></script>
+<script src="lab3d-app.js"></script>
 </body>
 </html>
