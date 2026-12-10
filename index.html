@@ -155,6 +155,67 @@ mark{background:rgba(255,180,84,.25);color:var(--sun);border-radius:4px;padding:
 .results-note{color:var(--muted);font-size:.9rem;margin-bottom:18px}
 .empty{color:var(--muted);padding:40px 0}
 
+.items li .b3d{margin-left:auto;flex:none;align-self:center;font:600 .66rem/1 "Manrope",sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:999px;border:1px solid var(--aqua);color:var(--aqua);background:rgba(47,212,208,.08);cursor:pointer;transition:background .3s,color .3s}
+.items li .b3d:hover{background:var(--aqua);color:var(--abyss)}
+
+/* ---------- LAB 3D ---------- */
+#lab3d{background:radial-gradient(ellipse at 70% 0,rgba(47,212,208,.08),transparent 55%),var(--abyss)}
+.lab-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
+.lab-tab{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font:500 .88rem "Manrope",sans-serif;cursor:pointer;transition:.3s;text-align:left}
+.lab-tab .k{font-family:"Fraunces",serif;color:var(--aqua);opacity:.6}
+.lab-tab i{font-style:normal;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,180,84,.15);color:var(--sun)}
+.lab-tab:hover{color:var(--ink);border-color:rgba(47,212,208,.4)}
+.lab-tab.active{color:var(--abyss);background:var(--aqua);border-color:var(--aqua)}
+.lab-tab.active .k{color:var(--abyss);opacity:1}
+.lab{display:grid;grid-template-columns:1fr 390px;gap:22px;margin-top:22px}
+.lab-view{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#0b2d47,#03101c 72%);min-height:600px}
+#lab3dCanvas{position:absolute;inset:0;cursor:grab}
+#lab3dCanvas:active{cursor:grabbing}
+#lab3dCanvas canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.lab-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted)}
+.lab-hint{position:absolute;top:18px;left:20px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;pointer-events:none}
+.lab-hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 0 rgba(47,212,208,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,212,208,0)}100%{box-shadow:0 0 0 0 rgba(47,212,208,0)}}
+.lab-legend{position:absolute;top:14px;right:16px;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:rgba(3,16,28,.6);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:.76rem;color:var(--ink)}
+.lab-legend:empty{display:none}
+.lab-legend span{display:flex;align-items:center;gap:8px}
+.lab-legend i{width:12px;height:12px;border-radius:4px;flex:none}
+.lab-bottom{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:10px;align-items:center}
+.lab-play{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(3,16,28,.7);backdrop-filter:blur(8px);color:var(--aqua);cursor:pointer;display:grid;place-items:center}
+.lab-play .ic-play{display:none}.lab-play.paused .ic-play{display:block}.lab-play.paused .ic-pause{display:none}
+.lab-steps{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.lab-step{position:relative;overflow:hidden;flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(3,16,28,.7);backdrop-filter:blur(8px);color:var(--muted);font:500 .82rem "Manrope",sans-serif;cursor:pointer;transition:color .3s,border-color .3s}
+.lab-step span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.68rem;background:rgba(255,255,255,.07)}
+.lab-step i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--aqua)}
+.lab-step:hover{color:var(--ink)}
+.lab-step.done span{background:rgba(47,212,208,.25);color:var(--aqua)}
+.lab-step.active{color:var(--ink);border-color:var(--aqua)}
+.lab-step.active span{background:var(--aqua);color:var(--abyss)}
+.lab-side{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--card);display:flex;flex-direction:column;gap:18px}
+.lab-side h3{font-family:"Fraunces",serif;font-weight:400;font-size:1.65rem;line-height:1.15}
+.lab-side p.d{color:var(--muted);font-size:.93rem}
+.lab-caption{border-left:3px solid var(--aqua);padding:4px 0 4px 16px;font-size:.93rem;color:var(--ink);opacity:0;transform:translateY(8px)}
+.lab-caption.show{animation:capIn .6s forwards}
+@keyframes capIn{to{opacity:1;transform:none}}
+.lab-caption b{display:block;font-family:"Fraunces",serif;font-weight:500;font-size:1.1rem;color:var(--aqua);margin-bottom:2px}
+.lab-can h4{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:10px}
+.lab-can ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.lab-can li{display:flex;gap:10px;font-size:.9rem}
+.lab-can li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--aqua)}
+.lab-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lab-kpis div{padding:12px;border-radius:14px;background:rgba(47,212,208,.07);border:1px solid rgba(47,212,208,.2);animation:itemIn .5s forwards;opacity:0}
+.lab-kpis div:nth-child(2){animation-delay:.08s}.lab-kpis div:nth-child(3){animation-delay:.16s}.lab-kpis div:nth-child(4){animation-delay:.24s}.lab-kpis div:nth-child(5){animation-delay:.32s}.lab-kpis div:nth-child(6){animation-delay:.4s}
+.lab-kpis span{display:block;font-size:.7rem;color:var(--muted)}
+.lab-kpis b{font-family:"Fraunces",serif;font-weight:400;font-size:1.25rem;color:var(--foam)}
+.lab-stats table{width:100%;border-collapse:collapse;font-size:.84rem}
+.lab-stats th{text-align:left;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lab-stats td{padding:9px 8px;border-bottom:1px solid var(--line);transition:background .4s,color .4s;color:var(--muted)}
+.lab-stats td:last-child,.lab-stats th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lab-stats tr.hi td{background:rgba(255,180,84,.12);color:var(--sun)}
+.lab-note{font-size:.74rem;color:var(--muted);margin-top:8px}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}.lab-view{min-height:480px}}
+@media (max-width:700px){.lab-view{min-height:420px}.lab-legend{top:auto;bottom:70px;right:12px;font-size:.7rem}.lab-hint{display:none}.lab-tab{font-size:.8rem}}
+
 /* ---------- SIMULATOR ---------- */
 #simulador{background:linear-gradient(var(--abyss),var(--deep))}
 .sim{display:grid;grid-template-columns:380px 1fr;gap:28px;margin-top:50px;align-items:stretch}
@@ -263,6 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="navlinks" id="navlinks">
       <a href="#ciclo">Enfoque</a>
       <a href="#servicios">Servicios</a>
+      <a href="#lab3d">3D</a>
       <a href="#simulador">Simulador</a>
       <a href="#sectores">Sectores</a>
       <a href="#contacto">Contacto</a>
@@ -369,6 +431,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="explorer reveal d2">
       <div class="tabs" id="tabs" role="tablist"></div>
       <div class="panel" id="panel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB 3D -->
+<section id="lab3d">
+  <div class="wrap">
+    <div class="eyebrow reveal">Laboratorio 3D</div>
+    <h2 class="title reveal d1">Los servicios,<br><em>en tres dimensiones.</em></h2>
+    <p class="reveal d2" style="color:var(--muted);max-width:640px">Elige un servicio y recorre paso a paso lo que se hace. Gira, acerca y explora cada modelo.</p>
+    <div class="lab-tabs reveal d2" id="labList"></div>
+    <div class="lab reveal d3">
+      <div class="lab-view">
+        <div id="lab3dCanvas"></div>
+        <div class="lab-hint">Arrastra para girar · rueda para acercar</div>
+        <div class="lab-legend" id="labLegend"></div>
+        <div class="lab-bottom">
+          <button class="lab-play" id="labPlay" type="button" aria-label="Pausar recorrido">
+            <svg class="ic-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+          <div class="lab-steps" id="labSteps"></div>
+        </div>
+      </div>
+      <aside class="lab-side">
+        <div class="eyebrow" id="labNum">Servicio</div>
+        <h3 id="labTitle"></h3>
+        <p class="d" id="labDesc"></p>
+        <div class="lab-caption" id="labCaption"></div>
+        <div class="lab-stats" id="labStats"></div>
+        <div class="lab-can"><h4>Qué se puede hacer</h4><ul id="labCan"></ul></div>
+      </aside>
     </div>
   </div>
 </section>
@@ -491,6 +585,16 @@ const LINES = [
   i:["Procesamiento de información topográfica para estudios hidráulicos","Delimitación y caracterización de cuencas mediante herramientas SIG","Mapas temáticos hidrológicos e hidráulicos","Elaboración de memorias de cálculo","Elaboración de informes técnicos","Elaboración de criterios y bases de diseño","Presupuestos de obras hidráulicas","Cuantificación de cantidades de obra","Elaboración y revisión de planos hidráulicos","Documentación técnica para estudios ambientales y licenciamiento"]}
 ];
 
+/* servicios con escena 3D */
+const LAB_MAP={
+ "Procesamiento de información topográfica para estudios hidráulicos":0,
+ "Delimitación y caracterización de cuencas mediante herramientas SIG":1,
+ "Mapas temáticos hidrológicos e hidráulicos":2,
+ "Elaboración de informes técnicos":3,
+ "Presupuestos de obras hidráulicas":4
+};
+const b3d=x=>LAB_MAP[x]!=null?`<button class="b3d" type="button" data-lab="${LAB_MAP[x]}">VER EN 3D</button>`:'';
+
 /* ================= SERVICES EXPLORER ================= */
 const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel'), search=document.getElementById('search');
 let active=0;
@@ -521,14 +625,19 @@ function renderPanel(){
     const hits=[];LINES.forEach((L,idx)=>L.i.forEach(x=>{if(norm(x).includes(norm(q)))hits.push({x,idx})}));
     panel.innerHTML=`<div class="bigk">?</div><h3>Resultados para “${q.replace(/</g,'&lt;')}”</h3>
       <p class="results-note">${hits.length} servicio${hits.length===1?'':'s'} encontrado${hits.length===1?'':'s'}</p>
-      ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span></li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
+      ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span>${b3d(h.x)}</li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
     return;
   }
   const L=LINES[active];
   panel.innerHTML=`<div class="bigk">${pad(active+1)}</div><div class="eyebrow">Línea ${pad(active+1)} · ${L.i.length} servicios</div>
    <h3 style="margin-top:10px">${L.t}</h3><p class="desc">${L.d}</p>
-   <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*45}ms">${x}</li>`).join('')}</ul>`;
+   <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*45}ms"><span>${x}</span>${b3d(x)}</li>`).join('')}</ul>`;
 }
+panel.addEventListener('click',e=>{
+  const b=e.target.closest('[data-lab]');if(!b)return;
+  document.getElementById('lab3d').scrollIntoView({behavior:'smooth'});
+  if(window.LAB3D)window.LAB3D.open(+b.dataset.lab);
+});
 search.addEventListener('input',()=>{renderTabs(search.value.trim());renderPanel();});
 renderTabs();renderPanel();
 
@@ -652,5 +761,8 @@ document.getElementById('menuBtn').onclick=()=>document.getElementById('navlinks
 document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>document.getElementById('navlinks').classList.remove('open'));
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="lab3d.js"></script>
 </body>
 </html>
