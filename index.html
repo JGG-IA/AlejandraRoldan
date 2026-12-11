@@ -449,6 +449,55 @@ html.intro-on{overflow:hidden}
 #contacto::after{content:"";position:absolute;inset:22px;border:1px solid rgba(201,251,246,.1);border-radius:6px;pointer-events:none}
 #contacto > *{position:relative;z-index:1}
 #contacto > .ripples{position:absolute}
+
+/* ===== Enfoque: recorrido del agua ===== */
+.journey{position:relative;border:1px solid var(--line);border-radius:28px;padding:44px 26px 18px;margin-bottom:22px;overflow:hidden;
+  background-color:rgba(3,16,28,.55);
+  background-image:linear-gradient(rgba(201,251,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.06) 1px,transparent 1px),linear-gradient(rgba(201,251,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.025) 1px,transparent 1px);
+  background-size:80px 80px,80px 80px,16px 16px,16px 16px;background-position:-1px -1px}
+.journey .j-sheet,.journey .j-scale{position:absolute;top:16px;font:600 .62rem "Manrope",sans-serif;letter-spacing:.24em;color:var(--aqua)}
+.journey .j-sheet{left:24px}.journey .j-scale{right:24px;color:var(--muted)}
+.journey svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.journey .jd{stroke:var(--aqua);stroke-width:1.8}
+.journey .jd > :not([stroke-dasharray]){stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.journey.in .jd > :not([stroke-dasharray]){stroke-dashoffset:0}
+.journey .jd .f{opacity:.4}
+.journey .jd [stroke-dasharray]{transition:opacity 1s 1.2s;opacity:0}
+.journey.in .jd [stroke-dasharray]{opacity:.45}
+.journey .jw{fill:rgba(47,212,208,.22);opacity:0;transition:opacity 1.2s 1.6s}
+.journey.in .jw{opacity:1}
+.journey .jr path{stroke:var(--foam);stroke-width:1.4;opacity:0}
+.journey.live .jr path{animation:jRain 1.2s linear infinite}
+.journey .jr path:nth-child(2n){animation-delay:.4s}.journey .jr path:nth-child(3n){animation-delay:.8s}
+@keyframes jRain{0%{transform:translateY(-6px);opacity:0}30%{opacity:.9}100%{transform:translateY(16px);opacity:0}}
+.journey .jflow{stroke:var(--foam);stroke-width:2;stroke-dasharray:6 10;opacity:0;transition:opacity .8s 1.8s}
+.journey.in .jflow{opacity:.55}
+.journey.live .jflow{animation:jFlow 1.6s linear infinite}
+@keyframes jFlow{to{stroke-dashoffset:-32}}
+.journey .tx text{font:600 13px "Manrope",sans-serif;fill:var(--aqua);stroke:none;letter-spacing:.04em;opacity:0;transition:opacity .8s 2s}
+.journey .tx text.m{fill:var(--muted)}
+.journey.in .tx text{opacity:.85}
+.journey .jtrail{stroke:var(--sun,#ffb454);stroke-width:2.4;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:.85;filter:drop-shadow(0 0 6px rgba(255,180,84,.45))}
+.journey .jdrop{opacity:0;transition:opacity .6s 1.4s}
+.journey.in .jdrop{opacity:1}
+.journey .jdrop path{fill:var(--foam);stroke:none}
+.journey .jdrop .halo{fill:rgba(47,212,208,.18);stroke:rgba(47,212,208,.5);stroke-width:1}
+.journey .jst circle{fill:var(--abyss);stroke:var(--line);stroke-width:1.4;transition:.4s}
+.journey .jst text{font:700 10px "Manrope",sans-serif;fill:var(--muted);text-anchor:middle;letter-spacing:.06em;transition:.4s}
+.journey .jst g.on circle{fill:var(--aqua);stroke:var(--aqua)}
+.journey .jst g.on text{fill:var(--abyss)}
+/* tarjetas */
+.steps{gap:16px}
+.step{position:relative;overflow:hidden;padding:26px 22px 24px}
+.step::before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--aqua),var(--foam));transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.step.on::before{width:100%}
+.step.on{border-color:rgba(47,212,208,.6);background:linear-gradient(180deg,rgba(47,212,208,.09),rgba(47,212,208,.02))}
+.step .n{font-family:"Fraunces",serif;font-size:2.4rem;letter-spacing:0;color:var(--line);line-height:1;position:absolute;right:18px;top:16px;transition:color .5s}
+.step.on .n{color:var(--aqua)}
+.step.on .ico{background:var(--aqua)}.step.on .ico svg{stroke:var(--abyss)}
+.step .ico{transition:background .5s}.step .ico svg{transition:stroke .5s}
+@media (max-width:700px){.journey{padding:38px 10px 10px;border-radius:20px}.journey .tx{display:none}.journey .j-scale{display:none}}
+@media (prefers-reduced-motion:reduce){.journey .jd > *{transition:none;stroke-dashoffset:0;opacity:1}.journey .jr path,.journey .jflow{animation:none!important}}
 </style>
 </head>
 <body>
@@ -593,6 +642,46 @@ html.intro-on{overflow:hidden}
     <svg class="cota reveal" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path class="tk" d="M.6 1V15M239.4 1V15"/><path class="ln" pathLength="1" d="M1 8H239"/><path class="ar" d="M9 4L1 8L9 12M231 4L239 8L231 12"/></svg>
     <p class="reveal d2" style="color:var(--muted);max-width:620px">Cada proyecto sigue el recorrido natural del agua: entender cómo llueve, cómo responde la cuenca, cuánto caudal llega y qué estructura lo conduce con seguridad.</p>
     <div class="cycle">
+    <div class="journey reveal" id="journey">
+      <span class="j-sheet">PERFIL DEL RECORRIDO DEL AGUA</span><span class="j-scale">ESC H 1:5000 · V 1:500</span>
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <g class="jd">
+          <path d="M0 260H1200"/>
+          <path class="f" d="M0 260V248M40 260V254M80 260V254M120 260V248M160 260V254M200 260V254M240 260V248M280 260V254M320 260V254M360 260V248M400 260V254M440 260V254M480 260V248M520 260V254M560 260V254M600 260V248M640 260V254M680 260V254M720 260V248M760 260V254M800 260V254M840 260V248M880 260V254M920 260V254M960 260V248M1000 260V254M1040 260V254M1080 260V248M1120 260V254M1160 260V254M1200 260V248"/>
+          <path class="f" d="M240 30V258M480 30V258M720 30V258M960 30V258" stroke-dasharray="4 6"/>
+          <path d="M0 196L60 140L150 88L230 120L300 150L380 175C450 195 520 205 600 212C700 220 760 222 840 224L1200 226"/>
+          <path class="f" d="M0 206L60 152L150 100L230 132L300 162L380 187C450 207 520 217 600 224" />
+          <path d="M108 50h84a20 20 0 0 0 0-40 28 28 0 0 0-52-6 22 22 0 0 0-32 46z"/>
+          <path class="f" d="M30 120L60 140M150 66V88M150 88L170 70" stroke-dasharray="3 5"/>
+          <path d="M300 54C318 26 402 26 420 56C440 88 410 118 360 116C310 114 282 86 300 54Z" stroke-dasharray="6 5"/>
+          <path d="M360 114V76M360 96L334 70M360 86L392 62M360 104L388 92"/>
+          <path d="M440 160l26 9M470 172l26 9M500 182l26 8M530 190l26 7M560 197l24 5"/>
+          <path class="f" d="M470 182v16M520 196v14M570 206v12" stroke-dasharray="2 4"/>
+          <path d="M770 128V44M770 128H900"/>
+          <path d="M772 126C800 126 806 58 826 58S862 112 896 120"/>
+          <path class="f" d="M826 58V128" stroke-dasharray="3 4"/>
+          <path d="M960 186H1190M960 192H1190"/>
+          <path d="M1030 192V238M1110 192V238M1024 238h12M1104 238h12"/>
+          <path class="f" d="M1016 236q14-8 28 0M1096 236q14-8 28 0"/>
+          <path d="M1170 192V226M1164 200l6-8 6 8M1164 218l6 8 6-8"/>
+        </g>
+        <path class="jw" d="M600 213C700 221 760 223 840 225L1200 227V236H840C760 235 700 233 600 220Z"/>
+        <g class="jr"><path d="M118 64l-3 12"/><path d="M131 68l-3 12"/><path d="M144 60l-3 12"/><path d="M157 64l-3 12"/><path d="M170 68l-3 12"/><path d="M183 60l-3 12"/></g>
+        <path class="jflow" d="M440 156l120 40M610 214l220 12M840 229l350 2"/>
+        <g class="tx">
+          <text x="200" y="40">P = 120 mm</text>
+          <text x="300" y="138">A = 42 km²</text>
+          <text x="536" y="174">Tc = 1.8 h</text>
+          <text x="836" y="52">Q₁₀₀ = 86 m³/s</text>
+          <text x="1118" y="214">H</text>
+          <text x="776" y="142" class="m">t</text><text x="752" y="50" class="m">Q</text>
+        </g>
+        <path class="jtrail" id="jTrail" pathLength="1" d="M150 52L150 84L230 116L300 146L380 171C450 191 520 201 600 208L700 224L840 229L1030 230L1200 231"/>
+        <path id="jRoute" d="M150 52L150 84L230 116L300 146L380 171C450 191 520 201 600 208L700 224L840 229L1030 230L1200 231" fill="none" stroke="none"/>
+        <g class="jdrop" id="jDrop"><circle r="16" class="halo"/><path d="M0 -11C-2 -6 -6 -2 -6 2a6 6 0 0 0 12 0C6 -2 2 -6 0 -11Z"/></g>
+        <g class="jst"><g data-i="0"><circle cx="120" cy="282" r="12"/><text x="120" y="286">01</text></g><g data-i="1"><circle cx="360" cy="282" r="12"/><text x="360" y="286">02</text></g><g data-i="2"><circle cx="600" cy="282" r="12"/><text x="600" y="286">03</text></g><g data-i="3"><circle cx="840" cy="282" r="12"/><text x="840" y="286">04</text></g><g data-i="4"><circle cx="1080" cy="282" r="12"/><text x="1080" y="286">05</text></g></g>
+      </svg>
+    </div>
       <div class="steps">
         <div class="step reveal">
           <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 15a4 4 0 1 1 1-7.9A5 5 0 0 1 18 9a3 3 0 0 1 0 6z"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/></svg></div>
@@ -615,7 +704,7 @@ html.intro-on{overflow:hidden}
           <div class="n">05</div><h3>Diseño</h3><p>Obras hidráulicas, drenajes y protección eficientes y seguras.</p>
         </div>
       </div>
-      <div class="flowline"><i></i></div>
+      
     </div>
   </div>
 </section>
@@ -981,6 +1070,26 @@ document.querySelectorAll('.sector .ill').forEach(svg=>{
   [...svg.children].forEach((el,i)=>{ if(!el.classList.contains('w')) el.setAttribute('pathLength','1'); el.style.setProperty('--d',(Math.min(i,16)*.09)+'s'); });
 });
 
+
+/* enfoque: la gota recorre el perfil según el avance de la página */
+(function(){
+  const J=document.getElementById('journey'); if(!J) return;
+  const route=document.getElementById('jRoute'), drop=document.getElementById('jDrop'), trail=document.getElementById('jTrail');
+  const st=[...J.querySelectorAll('.jst g')], cards=[...document.querySelectorAll('#ciclo .step')], L=route.getTotalLength();
+  [...J.querySelectorAll('.jd > *')].forEach((el,i)=>{ if(!el.getAttribute('stroke-dasharray')) el.setAttribute('pathLength','1'); el.style.setProperty('--d',(Math.min(i,18)*.07)+'s'); });
+  new IntersectionObserver(es=>J.classList.toggle('live',es[0].isIntersecting)).observe(J);
+  function upd(){
+    const r=J.getBoundingClientRect(), vh=innerHeight;
+    const p=Math.max(0,Math.min(1,(vh*.8-r.top)/(vh*.8+r.height*.15)));
+    const pt=route.getPointAtLength(p*L); drop.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+    trail.style.strokeDashoffset=1-p;
+    const k=pt.x<5?-1:Math.min(4,Math.floor(pt.x/240));
+    st.forEach((g,i)=>g.classList.toggle('on',i<=k));
+    const narrow=innerWidth<1000; cards.forEach((c,i)=>c.classList.toggle('on',narrow?c.getBoundingClientRect().top<vh*.72:i<=k));
+  }
+  addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+})();
+
 /* counters */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now();
@@ -998,7 +1107,6 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
   // elementos de las secciones que se desplazan a distinto ritmo
   const sec=[
     ...[...document.querySelectorAll('section h2.title')].map(e=>[e,-.06]),
-    ...[...document.querySelectorAll('.step')].map((e,i)=>[e,.04*((i%3)-1)]),
 
     [document.querySelector('.marquee'),.12],[document.querySelector('#contacto .bigtxt'),-.1],[document.querySelector('.ripples'),.25]
   ].filter(([e])=>e);
