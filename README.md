@@ -6,7 +6,7 @@ Sitio web del portafolio de servicios de Alejandra Roldán: Ingeniería Civil, H
 
 - Portada con lluvia interactiva, olas animadas y capas en parallax
 - Explorador de las 8 líneas de servicio con buscador
-- Laboratorio 3D: los 101 servicios tienen una escena interactiva (Three.js) que se recorre paso a paso
+- Vista 3D: cada uno de los 101 servicios abre una ventana emergente con su escena interactiva (Three.js), que se recorre paso a paso
 - Sectores: PCH, minería, vías y puentes, industria y ambiental
 - Contacto
 

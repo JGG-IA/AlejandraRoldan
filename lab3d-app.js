@@ -218,15 +218,8 @@
   let cur = null, curS = null, idx = -1, line = -1, stage = 0, auto = true, autoT = 0, tween = null, stages = [];
   const STAGE_TIME = 6.5;
 
-  LINES.forEach((ln, i) => {
-    const b = document.createElement('button');
-    b.className = 'lab-tab'; b.type = 'button';
-    b.innerHTML = `<span class="k">${String(i + 1).padStart(2, '0')}</span><span>${ln.t}</span>`;
-    b.onclick = () => { const first = SV.findIndex(s => s.li === i); open(first); };
-    listEl.appendChild(b);
-  });
-
   function renderSvc(li) {
+    if (!svcEl) return;
     svcEl.innerHTML = '';
     SV.forEach((s, j) => {
       if (s.li !== li) return;
@@ -271,7 +264,7 @@
     const can = cur.can || CAN[s.fam] || (meta && meta.can) || [];
     controls.autoRotate = cur.autoRotate !== false;
     tween = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: camFor(cur.cam), toT: new T.Vector3(...cur.cam.target) };
-    if (s.li !== line) { line = s.li; [...listEl.children].forEach((b, k) => b.classList.toggle('active', k === line)); }
+    if (s.li !== line) { line = s.li; if (listEl) [...listEl.children].forEach((b, k) => b.classList.toggle('active', k === line)); }
     renderSvc(s.li);
     const n = SV.filter(x => x.li === s.li).length;
     $('labNum').textContent = `Línea ${String(s.li + 1).padStart(2, '0')} · servicio ${s.k + 1} de ${n}`;
@@ -318,8 +311,28 @@
   new ResizeObserver(resize).observe(host); resize();
 
   let visible = false, last = performance.now(), time = 0;
-  const DEFAULT = find('Delimitación y caracterización de cuencas mediante herramientas SIG');
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && idx < 0) open(DEFAULT); }, { threshold: .05 }).observe(host);
+
+  /* ---------- ventana emergente ---------- */
+  const modal = $('lab3d');
+  let lastFocus = null;
+  function show(i) {
+    lastFocus = document.activeElement;
+    modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('modal-open');
+    visible = true; resize(); open(i); setAuto(true); autoT = 0;
+    const box = modal.querySelector('.lab-box'); if (box) box.scrollTop = 0;
+    setTimeout(() => modal.querySelector('.lab-close').focus({ preventScroll: true }), 50);
+  }
+  function hide() {
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('modal-open');
+    visible = false;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) hide(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-lab-name]'); if (b) { e.preventDefault(); show(find(b.dataset.labName)); } });
 
   function frame(dt) {
     time += dt;
@@ -346,8 +359,8 @@
   })(last);
 
   window.LAB3D = {
-    open: i => { if (idx < 0) visible = true; open(i); },
-    openService: (name, li) => { visible = true; let i = li != null ? SV.findIndex(s => s.name === name && s.li === li) : -1; if (i < 0) i = find(name); open(i); },
+    open: i => show(i), close: hide,
+    openService: (name, li) => { let i = li != null ? SV.findIndex(s => s.name === name && s.li === li) : -1; if (i < 0) i = find(name); show(i); },
     // pruebas: recorre servicios y pasos sin esperar
     _count: SV.length, _cam: (p, t) => { tween = null; camera.position.set(...p); controls.target.set(...t); frame(.016); }, _test: (i, s, steps = 20) => { open(i); setStage(Math.min(s, stages.length - 1)); for (let k = 0; k < steps; k++) frame(.05); return { fam: SV[i].fam, stages: stages.length }; }
   };

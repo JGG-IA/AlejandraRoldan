@@ -64,7 +64,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
 
 /* ---------- HERO ---------- */
-#hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 160px;overflow:hidden}
+#hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px 0 160px;overflow:hidden;contain:paint}
 #rain{position:absolute;inset:0;width:100%;height:100%}
 .hero-glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(47,212,208,.18),transparent 60%);top:-300px;right:-250px;filter:blur(20px);animation:float 14s ease-in-out infinite}
 @keyframes float{50%{transform:translate(-60px,60px) scale(1.08)}}
@@ -98,17 +98,14 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 /* ---------- PARALLAX ---------- */
 .px-layer{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .px{position:absolute;will-change:transform}
-.px.topo{width:min(620px,70vw);right:-6%;top:8%;opacity:.22}
 .px.drop{fill:var(--aqua);filter:drop-shadow(0 0 18px rgba(47,212,208,.55))}
 .px.drop.d1{width:34px;right:22%;top:24%;opacity:.8}
 .px.drop.d2{width:20px;right:8%;top:58%;opacity:.5}
 .px.drop.d3{width:52px;right:36%;top:66%;opacity:.35;fill:var(--foam)}
-.px.ring{width:160px;left:58%;top:12%;opacity:.25}
 .px.grid-dots{width:420px;height:300px;left:-60px;bottom:120px;opacity:.35;background-image:radial-gradient(circle,rgba(201,251,246,.55) 1.2px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse,#000 30%,transparent 72%);mask-image:radial-gradient(ellipse,#000 30%,transparent 72%)}
 .hero-inner{will-change:transform,opacity}
 .waves .w1,.waves .w2,.waves .w3{will-change:transform}
 .pxs{will-change:transform}
-@media (max-width:700px){.px.topo{width:90vw;right:-30%;opacity:.14}.px.ring{display:none}}
 
 /* ---------- WATER GAUGE ---------- */
 .gauge{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;color:var(--muted);letter-spacing:.12em}
@@ -177,21 +174,16 @@ mark{background:rgba(255,180,84,.25);color:var(--sun);border-radius:4px;padding:
 .items li .b3d:hover{background:var(--aqua);color:var(--abyss)}
 
 /* ---------- LAB 3D ---------- */
-#lab3d{background:radial-gradient(ellipse at 70% 0,rgba(47,212,208,.08),transparent 55%),var(--abyss)}
-.lab-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:40px}
-.lab-tab{display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font:500 .88rem "Manrope",sans-serif;cursor:pointer;transition:.3s;text-align:left}
-.lab-tab .k{font-family:"Fraunces",serif;color:var(--aqua);opacity:.6}
-.lab-tab i{font-style:normal;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,180,84,.15);color:var(--sun)}
-.lab-tab:hover{color:var(--ink);border-color:rgba(47,212,208,.4)}
-.lab-tab.active{color:var(--abyss);background:var(--aqua);border-color:var(--aqua)}
-.lab-tab.active .k{color:var(--abyss);opacity:1}
-.lab-svc-row{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:thin;scrollbar-color:rgba(47,212,208,.3) transparent;scroll-snap-type:x proximity}
-.lab-svc{flex:none;max-width:290px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted);font:500 .8rem/1.25 "Manrope",sans-serif;text-align:left;cursor:pointer;transition:.3s;scroll-snap-align:start}
-.lab-svc span{font-family:"Fraunces",serif;color:var(--aqua);opacity:.7}
-.lab-svc i{font-style:normal;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(255,180,84,.15);color:var(--sun)}
-.lab-svc:hover{color:var(--ink);border-color:rgba(47,212,208,.4)}
-.lab-svc.active{color:var(--ink);border-color:var(--aqua);background:rgba(47,212,208,.12)}
-.lab{display:grid;grid-template-columns:1fr 390px;gap:22px;margin-top:22px}
+.lab-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.lab-modal.open{visibility:visible;opacity:1;transition:opacity .35s}
+.lab-backdrop{position:absolute;inset:0;background:rgba(2,10,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lab-box{position:relative;width:min(1240px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:auto;border:1px solid var(--line);border-radius:32px;padding:22px;background:radial-gradient(ellipse at 70% 0,rgba(47,212,208,.08),transparent 55%),var(--abyss);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
+.lab-modal.open .lab-box{transform:none}
+.lab-close{position:absolute;top:16px;right:16px;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(3,16,28,.8);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.3s}
+.lab-close:hover{background:var(--aqua);color:var(--abyss);transform:rotate(90deg)}
+html.modal-open{overflow:hidden}
+.lab{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.lab-side{padding-top:58px}
 .lab-view{position:relative;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#0b2d47,#03101c 72%);min-height:600px}
 #lab3dCanvas{position:absolute;inset:0;cursor:grab}
 #lab3dCanvas:active{cursor:grabbing}
@@ -237,8 +229,8 @@ mark{background:rgba(255,180,84,.25);color:var(--sun);border-radius:4px;padding:
 .lab-stats td:last-child,.lab-stats th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .lab-stats tr.hi td{background:rgba(255,180,84,.12);color:var(--sun)}
 .lab-note{font-size:.74rem;color:var(--muted);margin-top:8px}
-@media (max-width:1000px){.lab{grid-template-columns:1fr}.lab-view{min-height:480px}}
-@media (max-width:700px){.lab-view{min-height:420px}.lab-legend{top:auto;bottom:70px;right:12px;font-size:.7rem}.lab-hint{display:none}.lab-tab{font-size:.8rem}}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}.lab-view{min-height:440px}.lab-side{padding-top:30px}}
+@media (max-width:700px){.lab-modal{padding:0}.lab-box{width:100vw;border-radius:0;max-height:100vh;height:100vh;padding:12px}.lab-view{min-height:58vh}.lab-legend{top:auto;bottom:70px;right:12px;font-size:.7rem}.lab-hint{display:none}.lab-tab{font-size:.8rem}}
 
 /* ---------- SECTORS ---------- */
 #sectores{background:var(--deep);overflow:hidden}
@@ -279,7 +271,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
 
 /* cursor bubble */
-.cursor{position:fixed;width:28px;height:28px;border:1.5px solid var(--aqua);border-radius:50%;pointer-events:none;z-index:100;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:screen}
+.cursor{position:fixed;width:28px;height:28px;border:1.5px solid var(--aqua);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:screen}
 .cursor.big{width:60px;height:60px;background:rgba(47,212,208,.12)}
 
 /* ---------- RESPONSIVE ---------- */
@@ -316,7 +308,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </head>
 <body>
 
-<div class="cursor" id="cursor"></div>
+<div class="cursor" id="cursor" style="opacity:0"></div>
 
 <!-- NAV -->
 <nav id="nav">
@@ -328,8 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="navlinks" id="navlinks">
       <a href="#ciclo">Enfoque</a>
       <a href="#servicios">Servicios</a>
-      <a href="#lab3d">3D</a>
-      <a href="#sectores">Sectores</a>
+            <a href="#sectores">Sectores</a>
       <a href="#contacto">Contacto</a>
     </div>
     <a href="#contacto" class="btn btn-primary">Hablemos</a>
@@ -349,16 +340,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <canvas id="rain"></canvas>
   <div class="hero-glow" data-depth="0.6"></div>
   <div class="px-layer" aria-hidden="true">
-    <svg class="px topo" data-speed="0.25" data-depth="1.4" viewBox="0 0 600 600"><g fill="none" stroke="#2fd4d0" stroke-width="1.2">
-      <path d="M300 80c120 0 220 80 220 210s-90 230-220 230S80 430 80 300 180 80 300 80z"/>
-      <path d="M300 130c95 0 175 65 175 165s-70 180-175 180S125 400 125 300s80-170 175-170z" opacity=".8"/>
-      <path d="M305 180c70 0 125 50 125 120s-55 130-130 130-120-60-120-125 55-125 125-125z" opacity=".65"/>
-      <path d="M300 230c45 0 80 30 80 72s-35 80-82 80-75-35-75-78 32-74 77-74z" opacity=".5"/>
-      <path d="M300 275c18 0 30 12 30 28s-14 30-31 30-28-13-28-29 12-29 29-29z" opacity=".4"/></g></svg>
     <svg class="px drop d1" data-speed="0.55" data-depth="2.6" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
     <svg class="px drop d2" data-speed="0.35" data-depth="1.8" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
     <svg class="px drop d3" data-speed="0.75" data-depth="3.2" viewBox="0 0 40 52"><path d="M20 2S3 22 3 33a17 17 0 0 0 34 0C37 22 20 2 20 2z"/></svg>
-    <svg class="px ring r1" data-speed="0.45" data-depth="2.2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#c9fbf6" stroke-width="1"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c9fbf6" stroke-width="1" opacity=".6"/></svg>
     <div class="px grid-dots" data-speed="0.15" data-depth="0.8"></div>
   </div>
   <div class="wrap hero-inner" data-speed="-0.18">
@@ -374,7 +358,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="hero-cta">
       <a href="#servicios" class="btn btn-primary">Explorar servicios
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      <a href="#lab3d" class="btn btn-ghost">Ver servicios en 3D</a>
+      <button type="button" class="btn btn-ghost" data-lab-name="Delimitación y caracterización de cuencas mediante herramientas SIG">Ver un servicio en 3D</button>
     </div>
   </div>
   <svg class="waves" viewBox="0 0 2880 180" preserveAspectRatio="none">
@@ -452,14 +436,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <!-- LAB 3D -->
-<section id="lab3d">
-  <div class="wrap">
-    <div class="eyebrow reveal">Laboratorio 3D</div>
-    <h2 class="title reveal d1">Los servicios,<br><em>en tres dimensiones.</em></h2>
-    <p class="reveal d2" style="color:var(--muted);max-width:640px">Los 101 servicios tienen su propio modelo. Elige una línea, luego un servicio, y recorre paso a paso lo que se hace. Gira, acerca y explora.</p>
-    <div class="lab-tabs reveal d2" id="labList"></div>
-    <div class="lab-svc-row reveal d2" id="labSvc"></div>
-    <div class="lab reveal d3">
+<div class="lab-modal" id="lab3d" role="dialog" aria-modal="true" aria-labelledby="labTitle" aria-hidden="true">
+  <div class="lab-backdrop" data-close></div>
+  <div class="lab-box">
+    <button class="lab-close" type="button" data-close aria-label="Cerrar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lab">
       <div class="lab-view">
         <div id="lab3dCanvas"></div>
         <div class="lab-hint">Arrastra para girar · rueda para acercar</div>
@@ -482,7 +464,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </aside>
     </div>
   </div>
-</section>
+</div>
 
 <!-- SECTORES -->
 <section id="sectores">
@@ -611,7 +593,6 @@ function renderPanel(){
 }
 panel.addEventListener('click',e=>{
   const b=e.target.closest('[data-lab]');if(!b)return;
-  document.getElementById('lab3d').scrollIntoView({behavior:'smooth'});
   if(window.LAB3D)window.LAB3D.open(+b.dataset.lab);
 });
 search.addEventListener('input',()=>{renderTabs(search.value.trim());renderPanel();});
@@ -731,7 +712,8 @@ document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',e=>{
   b.appendChild(s);setTimeout(()=>s.remove(),700);
 }));
 const cur=document.getElementById('cursor');
-addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+addEventListener('mousemove',e=>{cur.style.opacity='';cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.addEventListener('mouseleave',()=>cur.style.opacity=0);
 document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.tab,input,.sector,.step')));
 document.getElementById('menuBtn').onclick=()=>document.getElementById('navlinks').classList.toggle('open');
 document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>document.getElementById('navlinks').classList.remove('open'));
