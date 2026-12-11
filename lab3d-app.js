@@ -320,6 +320,11 @@
     modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
     document.documentElement.classList.add('modal-open');
     visible = true; resize(); open(i); setAuto(true); autoT = 0;
+    const ld = $('labLoader');
+    if (ld && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      clearTimeout(show._t); ld.classList.remove('on'); void ld.offsetWidth; ld.classList.add('on');
+      show._t = setTimeout(() => ld.classList.remove('on'), 1250);
+    }
     const box = modal.querySelector('.lab-box'); if (box) box.scrollTop = 0;
     setTimeout(() => modal.querySelector('.lab-close').focus({ preventScroll: true }), 50);
   }
