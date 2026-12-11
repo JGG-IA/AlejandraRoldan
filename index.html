@@ -412,6 +412,43 @@ html.intro-on{overflow:hidden}
 @media (max-width:700px){.ln-head{gap:12px;padding:14px 14px;flex-wrap:wrap}.ln-ico{width:46px;height:46px;border-radius:14px}.ln-ico svg{width:28px;height:28px}.ln-k{display:none}.ln-t{flex:1 1 60%}.ln-t small{display:none}.ln-cnt{order:5;margin-left:58px}.ln-inner .items{padding:4px 12px 16px;grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.ln-ico svg *{animation:none!important}}
 .sector.full{grid-column:1/-1}
+
+/* ===== Sectores: láminas de plano ===== */
+.sectors{gap:22px}
+.sector{padding:0;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,#071c2e,var(--abyss) 70%);transition:transform .5s,border-color .5s,box-shadow .5s}
+.sector:hover{border-color:rgba(47,212,208,.55);box-shadow:0 30px 70px rgba(0,0,0,.35),0 0 0 1px rgba(47,212,208,.08) inset}
+.sector::before{z-index:0}
+.sector .plate{position:relative;height:210px;padding:34px 26px 14px;border-bottom:1px dashed rgba(47,212,208,.25);
+  background-image:linear-gradient(rgba(201,251,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.06) 1px,transparent 1px),linear-gradient(rgba(201,251,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.025) 1px,transparent 1px);
+  background-size:60px 60px,60px 60px,12px 12px,12px 12px;background-position:-1px -1px;transition:background-color .5s}
+.sector:hover .plate{background-color:rgba(47,212,208,.04)}
+.sector .sheet,.sector .scale{position:absolute;top:12px;font:600 .6rem "Manrope",sans-serif;letter-spacing:.24em;color:var(--aqua);opacity:.75}
+.sector .sheet{left:18px}.sector .scale{right:18px;color:var(--muted)}
+.sector .ill{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--aqua);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(47,212,208,.25))}
+.sector .ill > *{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) var(--d,0s)}
+.sector.in .ill > *{stroke-dashoffset:0}
+.sector .ill .f{opacity:.45}
+.sector .ill .w{stroke:none;fill:rgba(47,212,208,.22);opacity:0;transition:opacity 1s calc(var(--d,0s) + .6s)}
+.sector.in .ill .w{opacity:1}
+.sector .ill .fl{stroke:var(--foam);stroke-width:2.2;stroke-dasharray:.035 .05;stroke-dashoffset:0;opacity:0;transition:opacity .6s 1.6s;animation:secFlow 2.4s linear infinite;animation-play-state:paused}
+.sector.in .ill .fl{opacity:.9}
+.sector:hover .ill .fl{animation-play-state:running}
+@keyframes secFlow{to{stroke-dashoffset:-.34}}
+.sector .txt{position:relative;padding:24px 30px 30px}
+.sector .txt h3{font-size:1.6rem}
+.sector.full .plate{height:230px}
+@media (max-width:700px){.sector .plate{height:170px;padding:30px 14px 10px}.sector.full .plate{height:150px}.sector .txt{padding:20px 22px 24px}}
+@media (prefers-reduced-motion:reduce){.sector .ill > *{transition:none;stroke-dashoffset:0}.sector .ill .fl{animation:none}}
+
+/* ===== Contacto: cuadrícula de mesa de dibujo ===== */
+#contacto{position:relative}
+#contacto::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(201,251,246,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.075) 1px,transparent 1px),linear-gradient(rgba(201,251,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.03) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center top;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 35%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 50%,#000 35%,transparent 85%)}
+#contacto::after{content:"";position:absolute;inset:22px;border:1px solid rgba(201,251,246,.1);border-radius:6px;pointer-events:none}
+#contacto > *{position:relative;z-index:1}
+#contacto > .ripples{position:absolute}
 </style>
 </head>
 <body>
@@ -646,34 +683,111 @@ html.intro-on{overflow:hidden}
     <svg class="cota reveal" viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true"><path class="tk" d="M.6 1V15M239.4 1V15"/><path class="ln" pathLength="1" d="M1 8H239"/><path class="ar" d="M9 4L1 8L9 12M231 4L239 8L231 12"/></svg>
     <div class="sectors" style="margin-top:40px">
       <div class="sector wide reveal">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
-        <h3>Pequeñas centrales hidroeléctricas (PCH)</h3>
-        <p>Caudales aprovechables y ecológicos, captaciones, desarenadores, canales de aducción, cámaras de carga y obras de descarga. Revisión y optimización de diseños existentes.</p>
+        <div class="plate"><span class="sheet">S·01</span><span class="scale">ESC 1:500</span><svg class="ill" viewBox="0 0 520 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<path class="w" d="M0 46H150V66C100 60 60 58 0 58Z"/>
+<path d="M0 58C60 58 100 60 150 66L200 90C260 118 330 140 420 148L520 150"/>
+<path d="M150 36L168 36L182 104L150 104Z"/>
+<path d="M150 46H0" class="f"/>
+<path d="M176 72C230 94 300 118 362 132"/>
+<path class="fl" d="M176 72C230 94 300 118 362 132"/>
+<path d="M360 150V112H412V150M354 112L386 96L418 112"/>
+<circle cx="386" cy="134" r="9"/><path d="M386 125V143M377 134H395"/>
+<path class="w" d="M412 146Q460 140 520 148V152H412Z"/>
+<path class="fl" d="M414 147Q460 142 518 149"/>
+<path d="M452 150L467 38L482 150M456 122H478M460 94H474M463 66H471M456 122L474 94L460 94L471 66M442 50H492"/>
+<path d="M492 50Q506 60 520 54" class="f"/>
+<path d="M150 22V30M182 22V30M150 26H182" class="f"/>
+<path d="M420 40l-7 12h6l-5 10" stroke-width="1.4"/></svg></div>
+        <div class="txt"><h3>Pequeñas centrales hidroeléctricas (PCH)</h3>
+        <p>Caudales aprovechables y ecológicos, captaciones, desarenadores, canales de aducción, cámaras de carga y obras de descarga. Revisión y optimización de diseños existentes.</p></div>
       </div>
       <div class="sector reveal d1">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-3 6 9z"/><path d="M7 20l3-4"/></svg>
-        <h3>Minería</h3>
-        <p>Aguas de contacto y no contacto, drenaje de botaderos, ZODMES y relaves, bombeo y desagüe de mina.</p>
+        <div class="plate"><span class="sheet">S·02</span><span class="scale">ESC 1:1000</span><svg class="ill" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<path d="M8 62L68 20L104 44L150 12L198 44L238 24L312 62" class="f"/>
+<path d="M8 62H60L74 76H110L124 92H196L210 76H246L260 62H312"/>
+<path class="w" d="M130 92H190L184 84H136Z"/>
+<path d="M218 74H244V64H234L229 58H218Z"/><circle cx="223" cy="75" r="3"/><circle cx="239" cy="75" r="3"/>
+<path d="M0 150H320"/>
+<path d="M24 120L34 140H116L126 120"/>
+<path class="w" d="M30 128H120L116 140H34Z"/>
+<path class="fl" d="M38 132H112"/>
+<path d="M196 120L208 142H286L298 120"/>
+<path class="w" d="M200 128H294L286 142H208Z"/>
+<path d="M160 94V108Q160 118 150 120H126" />
+<path class="fl" d="M160 96V108Q160 118 150 120H128"/>
+<path d="M126 132H200" class="f"/></svg></div>
+        <div class="txt"><h3>Minería</h3>
+        <p>Aguas de contacto y no contacto, drenaje de botaderos, ZODMES y relaves, bombeo y desagüe de mina.</p></div>
       </div>
       <div class="sector reveal">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M4 21L9 3M20 21L15 3M12 6v2M12 11v2M12 16v2"/></svg>
-        <h3>Vías y puentes</h3>
-        <p>Alcantarillas, obras de paso, socavación en puentes y drenaje de vías y accesos.</p>
+        <div class="plate"><span class="sheet">S·03</span><span class="scale">ESC 1:250</span><svg class="ill" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<path d="M0 58H320M0 64H320"/>
+<path d="M34 118Q160 2 286 118"/>
+<path d="M76 64V84M110 64V62M210 64V62M244 64V84M92 64V72M228 64V72" />
+<path d="M0 110C40 110 60 140 100 142H220C260 140 280 110 320 110"/>
+<path class="w" d="M58 128H262C250 138 236 142 220 142H100C84 142 70 138 58 128Z"/>
+<path class="fl" d="M80 134H240"/>
+<path d="M30 58V46M290 58V46M24 46H36M284 46H296" class="f"/>
+<path d="M40 150Q34 156 26 152M280 150Q286 156 294 152" class="f"/></svg></div>
+        <div class="txt"><h3>Vías y puentes</h3>
+        <p>Alcantarillas, obras de paso, socavación en puentes y drenaje de vías y accesos.</p></div>
       </div>
       <div class="sector reveal d1">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 21V11l5 3V11l5 3V7h8v14z"/><path d="M3 21h18"/></svg>
-        <h3>Industria</h3>
-        <p>Drenaje de plataformas industriales y plantas de procesamiento, aguas lluvias y subsuperficiales.</p>
+        <div class="plate"><span class="sheet">S·04</span><span class="scale">ESC 1:200</span><svg class="ill" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<path d="M14 150V92L44 72V92L74 72V92L104 72V92L134 72V150"/>
+<path d="M134 150V102H196V150"/>
+<path d="M146 116H158M170 116H182M146 130H158M170 130H182" class="f"/>
+<path d="M208 150V42H222V150"/>
+<circle cx="216" cy="30" r="6" class="f"/><circle cx="226" cy="16" r="8" class="f"/>
+<path d="M0 150H320"/>
+<path d="M24 100V120M54 100V120M84 100V120M114 100V120" class="f"/>
+<path d="M134 146H236"/>
+<path class="fl" d="M138 146H234"/>
+<path d="M236 118L248 150H296L308 118"/>
+<path class="w" d="M240 128H304L296 150H248Z"/>
+<path d="M14 158H134" class="f"/></svg></div>
+        <div class="txt"><h3>Industria</h3>
+        <p>Drenaje de plataformas industriales y plantas de procesamiento, aguas lluvias y subsuperficiales.</p></div>
       </div>
       <div class="sector reveal d2">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M12 22c-4-3-7-7-7-12a7 7 0 0 1 14 0c0 5-3 9-7 12z"/><path d="M9 11l2 2 4-4"/></svg>
-        <h3>Ambiental</h3>
-        <p>Estudios hidrológicos para licenciamiento, captaciones, vertimientos y oferta hídrica.</p>
+        <div class="plate"><span class="sheet">S·05</span><span class="scale">ESC 1:2000</span><svg class="ill" viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<path d="M0 116C60 86 100 150 160 118S260 88 320 112"/>
+<path d="M0 132C60 102 100 166 160 134S260 104 320 128"/>
+<path class="w" d="M0 116C60 86 100 150 160 118S260 88 320 112V128C260 104 220 166 160 134S60 102 0 132Z"/>
+<path class="fl" d="M0 124C60 94 100 158 160 126S260 96 320 120"/>
+<path d="M44 96L60 52L76 96ZM60 96V108"/>
+<path d="M84 100L96 66L108 100ZM96 100V110"/>
+<path d="M232 84V140M232 92H240M232 104H240M232 116H240M232 128H240"/>
+<path d="M224 60H242V76H224Z"/><path d="M228 60V52H238V60" class="f"/>
+<path d="M160 22C153 32 148 39 148 46A12 12 0 0 0 172 46C172 39 167 32 160 22Z"/>
+<path d="M154 46L158 50L166 42"/></svg></div>
+        <div class="txt"><h3>Ambiental</h3>
+        <p>Estudios hidrológicos para licenciamiento, captaciones, vertimientos y oferta hídrica.</p></div>
       </div>
       <div class="sector full reveal d1">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l6-4v17"/><path d="M11 21V10h8v11"/><path d="M14 13h2M14 16h2M7.5 10h1M7.5 13h1M7.5 16h1"/></svg>
-        <h3>Edificaciones y proyectos inmobiliarios</h3>
-        <p>Casas, oficinas, conjuntos y edificios: redes hidrosanitarias, aguas lluvias y drenaje de lotes y urbanismos.</p>
+        <div class="plate"><span class="sheet">S·06</span><span class="scale">ESC 1:100</span><svg class="ill" viewBox="0 0 620 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 150V62H78V150"/>
+<path d="M28 74h5M40 74h5M52 74h5M64 74h5M28 88h5M40 88h5M52 88h5M64 88h5M28 102h5M40 102h5M52 102h5M64 102h5M28 116h5M40 116h5M52 116h5M64 116h5M28 130h5M40 130h5M52 130h5M64 130h5M28 144h5M40 144h5M52 144h5M64 144h5" class="f"/>
+<path d="M88 150V28H138V150"/>
+<path d="M96 40h5M108 40h5M120 40h5M96 54h5M108 54h5M120 54h5M96 68h5M108 68h5M120 68h5M96 82h5M108 82h5M120 82h5M96 96h5M108 96h5M120 96h5M96 110h5M108 110h5M120 110h5M96 124h5M108 124h5M120 124h5M96 138h5M108 138h5M120 138h5" class="f"/>
+<path d="M148 150V82H212V150"/>
+<path d="M156 94h5M168 94h5M180 94h5M192 94h5M156 108h5M168 108h5M180 108h5M192 108h5M156 122h5M168 122h5M180 122h5M192 122h5M156 136h5M168 136h5M180 136h5M192 136h5" class="f"/>
+<path d="M222 150V50H278V150"/>
+<path d="M230 62h5M242 62h5M254 62h5M266 62h5M230 76h5M242 76h5M254 76h5M266 76h5M230 90h5M242 90h5M254 90h5M266 90h5M230 104h5M242 104h5M254 104h5M266 104h5M230 118h5M242 118h5M254 118h5M266 118h5M230 132h5M242 132h5M254 132h5M266 132h5" class="f"/>
+<path d="M400 150V70H458V150"/>
+<path d="M408 82h5M420 82h5M432 82h5M444 82h5M408 96h5M420 96h5M432 96h5M444 96h5M408 110h5M420 110h5M432 110h5M444 110h5M408 124h5M420 124h5M432 124h5M444 124h5M408 138h5M420 138h5M432 138h5M444 138h5" class="f"/>
+<path d="M468 150V38H518V150"/>
+<path d="M476 50h5M488 50h5M500 50h5M476 64h5M488 64h5M500 64h5M476 78h5M488 78h5M500 78h5M476 92h5M488 92h5M500 92h5M476 106h5M488 106h5M500 106h5M476 120h5M488 120h5M500 120h5M476 134h5M488 134h5M500 134h5" class="f"/>
+<path d="M528 150V92H600V150"/>
+<path d="M536 104h5M548 104h5M560 104h5M572 104h5M584 104h5M536 118h5M548 118h5M560 118h5M572 118h5M584 118h5M536 132h5M548 132h5M560 132h5M572 132h5M584 132h5" class="f"/>
+<path d="M296 150V112L338 80L380 112V150"/><path d="M290 116L338 76L386 116"/><path d="M328 150V126H348V150M356 118H370V130H356Z"/>
+<path d="M0 150H620"/>
+<path d="M128 148V34" stroke="#7fd6ff"/><path class="fl" d="M128 148V34" stroke="#7fd6ff"/>
+<path d="M98 148V40" stroke="#c9853a"/>
+<path d="M128 158H620" stroke="#7fd6ff" class="f"/><path class="fl" d="M128 158H600" stroke="#7fd6ff"/>
+<path d="M98 150V164H0" stroke="#c9853a" class="f"/>
+<path d="M372 104V150" stroke="#7fd6ff"/></svg></div>
+        <div class="txt"><h3>Edificaciones y proyectos inmobiliarios</h3>
+        <p>Casas, oficinas, conjuntos y edificios: redes hidrosanitarias, aguas lluvias y drenaje de lotes y urbanismos.</p></div>
       </div>
     </div>
   </div>
@@ -861,6 +975,12 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   const o=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; o.disconnect();
     el.innerHTML=window.LOGO_SVG.replace('class="intro-logo"','class="lgp"'); },{threshold:.6}); o.observe(el);})();
 
+
+/* sectores: retardo escalonado del trazo y longitud normalizada */
+document.querySelectorAll('.sector .ill').forEach(svg=>{
+  [...svg.children].forEach((el,i)=>{ if(!el.classList.contains('w')) el.setAttribute('pathLength','1'); el.style.setProperty('--d',(Math.min(i,16)*.09)+'s'); });
+});
+
 /* counters */
 const cio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;const el=e.target,end=+el.dataset.count,t0=performance.now();
@@ -879,7 +999,7 @@ document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
   const sec=[
     ...[...document.querySelectorAll('section h2.title')].map(e=>[e,-.06]),
     ...[...document.querySelectorAll('.step')].map((e,i)=>[e,.04*((i%3)-1)]),
-    ...[...document.querySelectorAll('.sector')].map((e,i)=>[e,i%2?.07:-.05]),
+
     [document.querySelector('.marquee'),.12],[document.querySelector('#contacto .bigtxt'),-.1],[document.querySelector('.ripples'),.25]
   ].filter(([e])=>e);
   sec.forEach(([e])=>e.classList.add('pxs'));
