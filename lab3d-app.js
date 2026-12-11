@@ -44,6 +44,7 @@
     via: ['Cunetas', 'Alcantarillas y box culverts', 'Bajantes y disipadores', 'Subdrenes'],
     alcantarilla: ['Tuberías y box culverts', 'Control de entrada y salida', 'Cabezales y aletas', 'Protección a la salida'],
     tuberia: ['Diámetros y materiales', 'Línea piezométrica', 'Ventosas y purgas', 'Golpe de ariete'],
+    hidrosan: ['Redes de agua potable', 'Desagües sanitarios y ventilación', 'Aguas lluvias de cubiertas', 'Cálculo y planos hidrosanitarios'],
     pluvial: ['Redes de alcantarillado pluvial', 'Sumideros y pozos', 'Modelación de la red', 'Estructuras de descarga'],
     subdren: ['Abatimiento del nivel freático', 'Espaciamiento de drenes', 'Materiales filtrantes', 'Descargas'],
     dren: ['Zanjas filtrantes', 'Geotextiles', 'Gradación de materiales', 'Tuberías perforadas'],
@@ -187,6 +188,9 @@
       ['presupuesto', 0, 'Volúmenes de excavación, concreto, acero y enrocado medidos sobre la obra.', 1],
       ['planos', 0, 'Planos hidráulicos completos, con planta, perfil, secciones y detalles.'],
       ['informe', IF('DOCUMENTO AMBIENTAL', ['Componente', 'hidrológico', 'ambiental']), 'Componentes hidrológicos e hidráulicos para estudios y trámites ambientales.']
+    ],
+    [ // 9 Redes hidrosanitarias
+      ['hidrosan', 0, 'Agua potable, desagües sanitarios y aguas lluvias de casas, oficinas y edificaciones, diseñados como un sistema.']
     ]
   ];
 

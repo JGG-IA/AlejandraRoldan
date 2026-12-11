@@ -6,8 +6,8 @@ Sitio web del portafolio de servicios de Alejandra Roldán: Ingeniería Civil, H
 
 - Intro animada: el imagotipo se construye línea a línea (una vez por sesión; se puede saltar)
 - Portada con lluvia interactiva, olas animadas y capas en parallax
-- Explorador de las 8 líneas de servicio con buscador
-- Vista 3D: cada uno de los 101 servicios abre una ventana emergente con su escena interactiva (Three.js), que se recorre paso a paso
+- Las 9 líneas de servicio se despliegan al hacer clic, cada una con un ícono animado; incluye buscador
+- Vista 3D: cada uno de los 102 servicios abre una ventana emergente con su escena interactiva (Three.js), que se recorre paso a paso
 - Sectores: PCH, minería, vías y puentes, industria y ambiental
 - Contacto
 

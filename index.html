@@ -308,6 +308,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 /* ---------- INTRO: el imagotipo se construye línea a línea ---------- */
 .intro{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(ellipse at 50% 40%,#0b2d47,#03101c 70%);transition:opacity .9s ease,visibility 0s .9s;cursor:pointer}
 .intro.out{opacity:0;visibility:hidden}
+.intro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;animation:lgFade 1.2s .1s ease forwards;
+  background-image:linear-gradient(rgba(201,251,246,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.09) 1px,transparent 1px),linear-gradient(rgba(201,251,246,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,251,246,.035) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:center center;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 80%)}
+.intro::after{content:"";position:absolute;inset:18px;border:1px solid rgba(201,251,246,.12);pointer-events:none;opacity:0;animation:lgFade 1.2s .2s ease forwards}
+.intro>*{position:relative}.intro-skip{position:absolute}
 html.intro-on{overflow:hidden}
 .intro-logo{width:min(74vw,56vh);height:auto;overflow:visible}
 :is(.intro,.lgp) .dw{stroke-dasharray:1 1;stroke-dashoffset:1;animation:lgDraw var(--t,1s) var(--d,0s) cubic-bezier(.65,0,.35,1) forwards}
@@ -358,6 +364,54 @@ html.intro-on{overflow:hidden}
 .lab-loader.on .fl{animation:lgFade .4s .7s forwards}
 .lab-loader span{display:block;margin-top:12px;font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--aqua);text-align:center}
 @media (prefers-reduced-motion:reduce){.lgp *,.cota *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}.lab-loader{display:none}}
+
+/* ===== Líneas de servicio (acordeón) ===== */
+.lines{display:flex;flex-direction:column;gap:12px;margin-top:46px}
+.ln{border:1px solid var(--line);border-radius:22px;background:var(--card);transition:border-color .4s,background .4s;overflow:hidden}
+.ln:hover{border-color:rgba(47,212,208,.45)}
+.ln.open{border-color:var(--aqua);background:radial-gradient(circle at 100% 0,rgba(47,212,208,.1),transparent 55%),var(--card)}
+.ln-head{width:100%;display:flex;align-items:center;gap:20px;padding:18px 24px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.ln-ico{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;border:1px solid var(--line);background:rgba(47,212,208,.05);color:var(--aqua);transition:.4s}
+.ln:hover .ln-ico,.ln.open .ln-ico{background:rgba(47,212,208,.14);border-color:var(--aqua)}
+.ln-ico svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ln-k{font-family:"Fraunces",serif;font-size:1.05rem;color:var(--muted);width:28px;flex:none}
+.ln.open .ln-k{color:var(--aqua)}
+.ln-t{flex:1;font-family:"Fraunces",serif;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.2}
+.ln-t small{display:block;font-family:"Manrope",sans-serif;font-size:.86rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.ln-cnt{flex:none;font-size:.72rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--muted)}
+.ln-chev{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);position:relative;transition:.4s}
+.ln-chev::before,.ln-chev::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;background:var(--aqua);transform:translate(-50%,-50%);transition:.4s}
+.ln-chev::after{transform:translate(-50%,-50%) rotate(90deg)}
+.ln.open .ln-chev{transform:rotate(180deg);background:var(--aqua)}
+.ln.open .ln-chev::before,.ln.open .ln-chev::after{background:var(--abyss)}
+.ln.open .ln-chev::after{transform:translate(-50%,-50%) rotate(0)}
+.ln-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.ln.open .ln-body{grid-template-rows:1fr}
+.ln-inner{overflow:hidden;min-height:0}
+.ln-inner .items{padding:4px 24px 24px 102px}
+.ln:not(.open) .items li{animation:none}
+.results{margin-top:46px}
+/* íconos: se animan al pasar el cursor o con la línea abierta */
+.ln-ico svg *{animation-play-state:paused}
+.ln:hover .ln-ico svg *,.ln.open .ln-ico svg *{animation-play-state:running}
+.ia-rain path{animation:iaRain 1.1s linear infinite}
+.ia-rain path:nth-child(2){animation-delay:.35s}.ia-rain path:nth-child(3){animation-delay:.7s}
+@keyframes iaRain{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(5px);opacity:0}}
+.ia-flow{stroke-dasharray:4 3;animation:iaFlow 1s linear infinite}.ia-flow.b{opacity:.55;animation-duration:1.5s}
+@keyframes iaFlow{to{stroke-dashoffset:-14}}
+.ia-spin{transform-origin:24px 24px;animation:iaSpin 2.4s linear infinite}
+@keyframes iaSpin{to{transform:rotate(360deg)}}
+.ia-draw{stroke-dasharray:1 1;animation:iaDraw 2.6s ease-in-out infinite}
+@keyframes iaDraw{0%{stroke-dashoffset:1}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+.ia-scan{animation:iaScan 2.4s ease-in-out infinite}
+@keyframes iaScan{0%,100%{transform:translate(0,0)}35%{transform:translate(-11px,-9px)}70%{transform:translate(-4px,-14px)}}
+.ia-pin{animation:iaPin 1.3s ease-in-out infinite}
+@keyframes iaPin{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ia-drop{animation:iaDrop 1.4s cubic-bezier(.5,0,1,1) infinite}
+@keyframes iaDrop{0%{transform:translateY(-6px) scale(.4);opacity:0}25%{opacity:1;transform:translateY(-4px) scale(1)}100%{transform:translateY(9px);opacity:0}}
+@media (max-width:700px){.ln-head{gap:12px;padding:14px 14px;flex-wrap:wrap}.ln-ico{width:46px;height:46px;border-radius:14px}.ln-ico svg{width:28px;height:28px}.ln-k{display:none}.ln-t{flex:1 1 60%}.ln-t small{display:none}.ln-cnt{order:5;margin-left:58px}.ln-inner .items{padding:4px 12px 16px;grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ln-ico svg *{animation:none!important}}
+.sector.full{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -468,11 +522,10 @@ html.intro-on{overflow:hidden}
       <span class="line"><span>que entiende</span></span>
       <span class="line"><span>el <em>agua.</em></span></span>
     </h1>
-    <p class="lead">Soy <strong style="color:var(--ink)">Alejandra Roldán</strong>. Estudio, modelo y diseño soluciones para <span class="rotator" id="rotator">cuencas</span></p>
+    <p class="lead">Soy <strong style="color:var(--ink)">Alejandra Roldán</strong>, ingeniera civil, especialista en aprovechamiento de los recursos hidráulicos y máster en hidrología y gestión de los recursos hídricos. Estudio, modelo y diseño soluciones para <span class="rotator" id="rotator">cuencas</span></p>
     <div class="hero-cta">
       <a href="#servicios" class="btn btn-primary">Explorar servicios
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      <button type="button" class="btn btn-ghost" data-lab-name="Delimitación y caracterización de cuencas mediante herramientas SIG">Ver un servicio en 3D</button>
     </div>
   </div>
   <svg class="waves" viewBox="0 0 2880 180" preserveAspectRatio="none">
@@ -487,7 +540,7 @@ html.intro-on{overflow:hidden}
 <section id="stats">
   <div class="wrap">
     <div class="stats">
-      <div class="stat reveal"><div class="num"><span data-count="8">0</span></div><p>Líneas de servicio especializadas</p></div>
+      <div class="stat reveal"><div class="num"><span data-count="9">0</span></div><p>Líneas de servicio especializadas</p></div>
       <div class="stat reveal d1"><div class="num"><span data-count="100">0</span><sup>+</sup></div><p>Servicios técnicos en el portafolio</p></div>
       <div class="stat reveal d2"><div class="num">1D<sup>·</sup>2D</div><p>Modelación hidráulica según alcance</p></div>
       <div class="stat reveal d3"><div class="num"><span data-count="4">0</span></div><p>Disciplinas integradas en cada proyecto</p></div>
@@ -544,10 +597,8 @@ html.intro-on{overflow:hidden}
         <input id="search" type="search" placeholder="Busca un servicio: socavación, IDF, PCH…" autocomplete="off">
       </label>
     </div>
-    <div class="explorer reveal d2">
-      <div class="tabs" id="tabs" role="tablist"></div>
-      <div class="panel" id="panel" role="tabpanel"></div>
-    </div>
+    <div class="lines reveal d2" id="lines"></div>
+    <div class="panel results" id="panel" hidden></div>
   </div>
 </section>
 
@@ -586,8 +637,8 @@ html.intro-on{overflow:hidden}
 <!-- SECTORES -->
 <section id="sectores">
   <div class="marquee" aria-hidden="true">
-    <span>Hidroeléctricas</span><span>Minería</span><span>Vías</span><span>Industria</span><span>Licenciamiento</span><span>Puentes</span>
-    <span>Hidroeléctricas</span><span>Minería</span><span>Vías</span><span>Industria</span><span>Licenciamiento</span><span>Puentes</span>
+    <span>Hidroeléctricas</span><span>Minería</span><span>Vías</span><span>Industria</span><span>Licenciamiento</span><span>Puentes</span><span>Edificaciones</span>
+    <span>Hidroeléctricas</span><span>Minería</span><span>Vías</span><span>Industria</span><span>Licenciamiento</span><span>Puentes</span><span>Edificaciones</span>
   </div>
   <div class="wrap">
     <div class="eyebrow reveal">Sectores</div>
@@ -619,6 +670,11 @@ html.intro-on{overflow:hidden}
         <h3>Ambiental</h3>
         <p>Estudios hidrológicos para licenciamiento, captaciones, vertimientos y oferta hídrica.</p>
       </div>
+      <div class="sector full reveal d1">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l6-4v17"/><path d="M11 21V10h8v11"/><path d="M14 13h2M14 16h2M7.5 10h1M7.5 13h1M7.5 16h1"/></svg>
+        <h3>Edificaciones y proyectos inmobiliarios</h3>
+        <p>Casas, oficinas, conjuntos y edificios: redes hidrosanitarias, aguas lluvias y drenaje de lotes y urbanismos.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -634,7 +690,7 @@ html.intro-on{overflow:hidden}
     <p class="reveal d2" style="color:var(--muted);max-width:560px;margin:0 auto">Estudios, diseños, modelación o una revisión técnica independiente. Cuéntame el alcance y construimos la solución juntos.</p>
     <div class="contact-cards reveal d3">
       <a class="ccard" href="mailto:correo@ejemplo.com"><span>Correo</span><b>correo@ejemplo.com</b></a>
-      <a class="ccard" href="#"><span>Teléfono / WhatsApp</span><b>+57 000 000 0000</b></a>
+      <a class="ccard" href="https://wa.me/573148869543" target="_blank" rel="noopener"><span>Teléfono / WhatsApp</span><b>+57 314 886 9543</b></a>
       <a class="ccard" href="#"><span>LinkedIn</span><b>/in/alejandra-roldan</b></a>
     </div>
   </div>
@@ -653,7 +709,7 @@ const LINES = [
  {t:"Estudios hidrológicos", d:"Caracterización y evaluación del comportamiento hidrológico de cuencas y sistemas hídricos.",
   i:["Estudios hidrológicos de cuencas hidrográficas","Caracterización morfométrica de cuencas","Análisis de información hidrometeorológica","Procesamiento y análisis de series históricas de precipitación y caudal","Análisis de frecuencias de eventos hidrológicos extremos","Estimación de caudales máximos, medios y mínimos","Determinación de curvas de duración de caudales","Elaboración de curvas IDF","Análisis de variabilidad y cambio climático","Análisis de eventos ENSO (El Niño y La Niña)","Modelación lluvia–escorrentía","Estudios de oferta hídrica y disponibilidad de agua","Evaluación hidrológica para captaciones y vertimientos","Estudios hidrológicos para licenciamiento ambiental"]},
  {t:"Diseños hidráulicos y drenaje", d:"Sistemas que conducen, evacúan y controlan el agua superficial y subsuperficial con seguridad.",
-  i:["Diseño de sistemas de drenaje superficial","Diseño de canales de conducción y desviación de aguas","Diseño de cunetas y zanjas de coronación","Diseño de canales perimetrales","Diseño de sistemas de manejo de aguas de contacto y no contacto","Diseño de drenajes para plataformas industriales","Diseño de drenajes para vías y accesos","Diseño de obras de drenaje para proyectos mineros","Diseño de sistemas de conducción de agua por tubería","Diseño hidráulico de alcantarillas y obras de paso","Diseño de sistemas de recolección y evacuación de aguas lluvias","Diseño de sistemas de drenaje subsuperficial","Diseño de filtros y drenes franceses","Diseño de estructuras de disipación de energía","Diseño de obras hidráulicas para control de erosión"]},
+  i:["Diseño de sistemas de drenaje superficial","Diseño de canales de conducción y desviación de aguas","Diseño de cunetas y zanjas de coronación","Diseño de canales perimetrales","Diseño de sistemas de manejo de aguas de contacto y no contacto","Diseño de drenajes para plataformas industriales","Diseño de drenajes para vías y accesos","Diseño de obras de drenaje para proyectos mineros","Diseño de sistemas de conducción de agua por tubería","Diseño hidráulico de alcantarillas y obras de paso","Diseño de sistemas de recolección y evacuación de aguas lluvias","Diseño de sistemas de drenaje subsuperficial","Diseño de filtros y drenes","Diseño de estructuras de disipación de energía","Diseño de obras hidráulicas para control de erosión"]},
  {t:"Proyectos hidroeléctricos", d:"Estudios y diseños para pequeñas centrales hidroeléctricas y proyectos de generación.",
   i:["Estudios hidrológicos para pequeñas centrales hidroeléctricas (PCH)","Estimación de caudales aprovechables","Análisis de caudales ecológicos y de disponibilidad hídrica","Diseño hidráulico de obras de captación","Diseño de desarenadores","Diseño de canales de aducción","Diseño de conducciones hidráulicas","Diseño de cámaras de carga","Diseño de obras de descarga","Evaluación hidráulica de obras existentes","Estudios de socavación en estructuras hidráulicas","Revisión y optimización de diseños hidráulicos","Comportamiento hidrológico aguas abajo de embalses y centrales"]},
  {t:"Modelación hidráulica e hidrológica", d:"Simulación de cuencas, cauces e inundaciones para anticipar escenarios y dimensionar con criterio.",
@@ -665,17 +721,36 @@ const LINES = [
  {t:"Consultoría, revisión y coordinación", d:"Una segunda mirada experta: revisión, auditoría y acompañamiento técnico a equipos de diseño.",
   i:["Revisión técnica de estudios hidrológicos","Revisión de diseños hidráulicos","Auditoría y verificación de cálculos hidráulicos","Revisión de memorias de cálculo","Revisión de planos de diseño","Evaluación de criterios de diseño","Optimización técnica y económica de obras hidráulicas","Elaboración de conceptos técnicos","Acompañamiento a equipos de diseño","Coordinación técnica de proyectos de ingeniería","Interventoría y supervisión técnica de diseños hidráulicos","Evaluación de alternativas de solución","Identificación de riesgos y restricciones hidráulicas","Elaboración de especificaciones técnicas"]},
  {t:"Servicios complementarios", d:"Todo lo necesario para un entregable integral, del dato topográfico al presupuesto.",
-  i:["Procesamiento de información topográfica para estudios hidráulicos","Delimitación y caracterización de cuencas mediante herramientas SIG","Mapas temáticos hidrológicos e hidráulicos","Elaboración de memorias de cálculo","Elaboración de informes técnicos","Elaboración de criterios y bases de diseño","Presupuestos de obras hidráulicas","Cuantificación de cantidades de obra","Elaboración y revisión de planos hidráulicos","Documentación técnica para estudios ambientales y licenciamiento"]}
+  i:["Procesamiento de información topográfica para estudios hidráulicos","Delimitación y caracterización de cuencas mediante herramientas SIG","Mapas temáticos hidrológicos e hidráulicos","Elaboración de memorias de cálculo","Elaboración de informes técnicos","Elaboración de criterios y bases de diseño","Presupuestos de obras hidráulicas","Cuantificación de cantidades de obra","Elaboración y revisión de planos hidráulicos","Documentación técnica para estudios ambientales y licenciamiento"]},
+ {t:"Redes hidrosanitarias", d:"Agua potable, desagües sanitarios y aguas lluvias para casas, oficinas y edificaciones.",
+  i:["Diseño de redes hidrosanitarias"]}
 ];
 
-/* todos los servicios tienen escena 3D: índice plano línea/servicio */
+/* ================= SERVICES: líneas que se abren ================= */
+const ICONS=[
+ /* 1 hidrología: nube con lluvia */
+ `<path d="M13 27h22a7 7 0 0 0 0-14 10 10 0 0 0-19-1 7.5 7.5 0 0 0-3 15z"/><g class="ia-rain"><path d="M17 32l-2 5"/><path d="M25 32l-2 5"/><path d="M33 32l-2 5"/></g>`,
+ /* 2 drenaje: canal con flujo */
+ `<path d="M5 14l8 22h22l8-22"/><path class="ia-flow" d="M10 26q3.5-3 7 0t7 0t7 0t7 0"/><path class="ia-flow b" d="M13 31q3-2.5 6 0t6 0t6 0t6 0"/>`,
+ /* 3 hidroeléctricos: turbina */
+ `<circle cx="24" cy="24" r="17"/><g class="ia-spin"><path d="M24 24c0-6 4-10 9-10"/><path d="M24 24c6 0 10 4 10 9"/><path d="M24 24c0 6-4 10-9 10"/><path d="M24 24c-6 0-10-4-10-9"/></g><circle cx="24" cy="24" r="2.5"/>`,
+ /* 4 modelación: hidrograma */
+ `<path d="M8 7v33h33"/><path d="M8 18h33M8 29h33" opacity=".35" stroke-dasharray="2 3"/><path class="ia-draw" pathLength="1" d="M9 38c7 0 8-24 14-24s9 19 17 21"/>`,
+ /* 5 socavación: pila de puente */
+ `<path d="M4 13h40"/><path d="M20 13v21h8V13"/><path d="M4 38h9q11 7 22 0h9"/><path class="ia-flow" d="M5 24q3.5-2.5 7 0t7 0M29 24q3.5-2.5 7 0t7 0"/>`,
+ /* 6 minería: montaña y conducción */
+ `<path d="M4 36l13-19 7 9 6-7 14 17z"/><path d="M19 22l3 4"/><path class="ia-flow" d="M4 42h40"/>`,
+ /* 7 consultoría: documento y lupa */
+ `<path d="M10 5h19l8 8v30H10z"/><path d="M29 5v8h8M15 20h15M15 26h15M15 32h9"/><g class="ia-scan"><circle cx="30" cy="31" r="6"/><path d="M34.5 35.5l5 5"/></g>`,
+ /* 8 complementarios: plano con ubicación */
+ `<path d="M5 13l11-4 15 4 12-4v27l-12 4-15-4-11 4z"/><path d="M16 9v27M31 13v27" opacity=".5"/><g class="ia-pin"><path d="M24 26c-4-4-6-7-6-10a6 6 0 0 1 12 0c0 3-2 6-6 10z"/><circle cx="24" cy="16" r="2"/></g>`,
+ /* 9 hidrosanitarias: tubería y gota */
+ `<path d="M5 11h21a7 7 0 0 1 7 7v4"/><path d="M5 17h19a3 3 0 0 1 3 3v2"/><path d="M26 22h10"/><path class="ia-drop" d="M31 29c-2 3-3.2 4.5-3.2 6.3a3.2 3.2 0 0 0 6.4 0c0-1.8-1.2-3.3-3.2-6.3z"/>`
+];
 window.LINES_DATA=LINES;
 const OFF=LINES.map((_,i)=>LINES.slice(0,i).reduce((a,l)=>a+l.i.length,0));
 const b3d=(li,k)=>`<button class="b3d" type="button" data-lab="${OFF[li]+k}">VER EN 3D</button>`;
-
-/* ================= SERVICES EXPLORER ================= */
-const tabsEl=document.getElementById('tabs'), panel=document.getElementById('panel'), search=document.getElementById('search');
-let active=0;
+const linesEl=document.getElementById('lines'), panel=document.getElementById('panel'), search=document.getElementById('search');
 const pad=n=>String(n).padStart(2,'0');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function hl(text,q){
@@ -684,39 +759,42 @@ function hl(text,q){
   if(k<0) return text;
   return text.slice(0,k)+'<mark>'+text.slice(k,k+q.length)+'</mark>'+text.slice(k+q.length);
 }
-function renderTabs(q){
-  tabsEl.innerHTML='';
-  LINES.forEach((L,idx)=>{
-    const n=q?L.i.filter(x=>norm(x).includes(norm(q))).length:L.i.length;
-    const b=document.createElement('button');
-    b.className='tab'+(idx===active&&!q?' active':'');
-    b.setAttribute('role','tab');
-    b.style.opacity=q&&!n?.35:1;
-    b.innerHTML=`<span class="k">${pad(idx+1)}</span><span class="t">${L.t}</span><span class="cnt">${n}</span>`;
-    b.onclick=()=>{active=idx;search.value='';renderTabs();renderPanel();};
-    tabsEl.appendChild(b);
-  });
-}
-function renderPanel(){
-  const q=search.value.trim();
-  if(q){
-    const hits=[];LINES.forEach((L,idx)=>L.i.forEach((x,k)=>{if(norm(x).includes(norm(q)))hits.push({x,idx,k})}));
-    panel.innerHTML=`<div class="bigk">?</div><h3>Resultados para “${q.replace(/</g,'&lt;')}”</h3>
-      <p class="results-note">${hits.length} servicio${hits.length===1?'':'s'} encontrado${hits.length===1?'':'s'}</p>
-      ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span>${b3d(h.idx,h.k)}</li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
-    return;
+linesEl.innerHTML=LINES.map((L,idx)=>`<div class="ln" id="ln-${idx+1}">
+  <button class="ln-head" type="button" aria-expanded="false" aria-controls="lnb-${idx+1}">
+    <span class="ln-ico"><svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[idx]||ICONS[0]}</svg></span>
+    <span class="ln-k">${pad(idx+1)}</span>
+    <span class="ln-t">${L.t}<small>${L.d}</small></span>
+    <span class="ln-cnt">${L.i.length} ${L.i.length===1?'servicio':'servicios'}</span>
+    <span class="ln-chev" aria-hidden="true"></span>
+  </button>
+  <div class="ln-body" id="lnb-${idx+1}" role="region"><div class="ln-inner">
+    <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*40}ms"><span>${x}</span>${b3d(idx,k)}</li>`).join('')}</ul>
+  </div></div>
+</div>`).join('');
+linesEl.addEventListener('click',e=>{
+  const h=e.target.closest('.ln-head'); if(!h) return;
+  const ln=h.parentElement, was=ln.classList.contains('open');
+  linesEl.querySelectorAll('.ln.open').forEach(o=>{o.classList.remove('open');o.querySelector('.ln-head').setAttribute('aria-expanded','false')});
+  if(!was){
+    ln.classList.add('open'); h.setAttribute('aria-expanded','true');
+    ln.querySelectorAll('.items li').forEach(li=>{li.style.animation='none';void li.offsetWidth;li.style.animation=''});
+    setTimeout(()=>{const r=h.getBoundingClientRect(); if(r.top<80||r.top>innerHeight*.6) scrollTo({top:scrollY+r.top-110,behavior:'smooth'});},380);
   }
-  const L=LINES[active];
-  panel.innerHTML=`<div class="bigk">${pad(active+1)}</div><div class="eyebrow">Línea ${pad(active+1)} · ${L.i.length} servicios</div>
-   <h3 style="margin-top:10px">${L.t}</h3><p class="desc">${L.d}</p>
-   <ul class="items">${L.i.map((x,k)=>`<li style="animation-delay:${k*45}ms"><span>${x}</span>${b3d(active,k)}</li>`).join('')}</ul>`;
+});
+function renderSearch(){
+  const q=search.value.trim();
+  linesEl.hidden=!!q; panel.hidden=!q;
+  if(!q) return;
+  const hits=[];LINES.forEach((L,idx)=>L.i.forEach((x,k)=>{if(norm(x).includes(norm(q)))hits.push({x,idx,k})}));
+  panel.innerHTML=`<div class="bigk">?</div><h3>Resultados para “${q.replace(/</g,'&lt;')}”</h3>
+    <p class="results-note">${hits.length} servicio${hits.length===1?'':'s'} encontrado${hits.length===1?'':'s'}</p>
+    ${hits.length?`<ul class="items">${hits.map((h,k)=>`<li style="animation-delay:${k*35}ms"><span>${hl(h.x,q)}<br><small style="color:var(--muted)">${LINES[h.idx].t}</small></span>${b3d(h.idx,h.k)}</li>`).join('')}</ul>`:'<p class="empty">Sin coincidencias. Prueba con “drenaje”, “caudal” o “modelación”.</p>'}`;
 }
-panel.addEventListener('click',e=>{
+document.getElementById('servicios').addEventListener('click',e=>{
   const b=e.target.closest('[data-lab]');if(!b)return;
   if(window.LAB3D)window.LAB3D.open(+b.dataset.lab);
 });
-search.addEventListener('input',()=>{renderTabs(search.value.trim());renderPanel();});
-renderTabs();renderPanel();
+search.addEventListener('input',renderSearch);
 
 /* ================= RAIN CANVAS ================= */
 (()=>{
@@ -850,8 +928,8 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 <script src="lab3d-kit.js?v=20261211"></script>
 <script src="lab3d-graficos.js?v=20261211"></script>
 <script src="lab3d-rios.js?v=20261211"></script>
-<script src="lab3d-obras.js?v=20261211"></script>
+<script src="lab3d-obras.js?v=20261213"></script>
 <script src="lab3d-docs.js?v=20261211"></script>
-<script src="lab3d-app.js?v=20261212"></script>
+<script src="lab3d-app.js?v=20261213"></script>
 </body>
 </html>

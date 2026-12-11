@@ -559,4 +559,62 @@
     return { update: (t, dt) => { z += dt * 2.2; if (z > 5.5) z = -5.5; ring.position.set(0, -.3, z); },
       stats: s => s >= 2 ? [['Capacidad de diseño', '2.1 m³/s'], ['Capacidad actual', s >= 3 ? '2.1 m³/s' : '1.4 m³/s'], ['Pérdida por sedimentos', s >= 3 ? '0 %' : '33 %']] : null };
   });
+
+  /* ---------- Redes hidrosanitarias de una edificación ---------- */
+  F.hidrosan = () => K.make({ pos: [12.5, 7.5, 13.5], target: [.6, 1, 1.3] }, [
+    ['Acometida', 'El agua potable llega desde la red pública y entra a la edificación por el medidor.'],
+    ['Red de suministro', 'Tuberías de agua fría suben por el edificio y alimentan cada piso y cada aparato.'],
+    ['Desagües sanitarios', 'Las aguas residuales bajan por la columna sanitaria, ventilada, hasta el alcantarillado.'],
+    ['Aguas lluvias', 'Canales y bajantes recogen la lluvia del techo y la entregan a la red pluvial, separada de la sanitaria.']
+  ], ctx => {
+    const FH = 1.4, NF = 3, W = 4.2, D = 3.2;
+    ctx.add(K.box(14, .1, 12, M.ghost(0x3d5a66, .32), 0, -.1, 0));
+    ctx.add(K.box(14, .02, 2.2, M.ghost(0x5a7480, .4), 0, 0, 3.6));
+    ctx.add(K.line([v3(-7, 0, 2.5), v3(7, 0, 2.5)], 0x2fd4d0, .35, true));
+    for (let f = 0; f <= NF; f++) ctx.add(K.box(W, .12, D, M.concrete(0xc5d0d5), 0, f * FH, 0), 0, 'grow');
+    ctx.add(K.box(W, FH * NF, D, M.ghost(0x9fd8e0, .1), 0, 0, 0));
+    [[-W / 2, -D / 2], [W / 2, -D / 2], [-W / 2, D / 2], [W / 2, D / 2]].forEach(([x, z]) => ctx.add(K.box(.16, FH * NF, .16, M.concrete(0xb8c4c9), x, 0, z), 0, 'grow'));
+    // redes públicas
+    const main = [v3(-7, -.5, 3.3), v3(7, -.5, 3.3)], sewer = [v3(-7, -1.1, 4), v3(7, -1.25, 4)];
+    ctx.add(K.tube(main, .1, M.std(0x2f8fd4)), 0, 'grow', { axis: 'x' });
+    ctx.add(K.flow(main, { n: 60, spread: .05, speed: 1.6, color: 0x7fd6ff }), 0, 'fade');
+    ctx.add(K.tube(sewer, .16, M.std(0x8a6a4a)), 2, 'grow', { axis: 'x' });
+    // acometida y medidor
+    const aco = [v3(1.2, -.5, 3.3), v3(1.2, -.5, 2.2), v3(1.2, .2, 2.2), v3(1.2, .2, D / 2 - .2)];
+    ctx.add(K.box(.5, .4, .35, M.std(0x37474f), 1.2, 0, 2.2), 0, 'pop');
+    ctx.add(K.tag('Medidor', { pos: [1.2, .6, 2.2], h: .3 }), 0, 'fade');
+    ctx.add(K.tube(aco, .06, M.std(0x2f8fd4)), 0, 'grow');
+    ctx.add(K.flow(aco, { n: 30, spread: .03, speed: 1.2, color: 0x7fd6ff, size: .1 }), 0, 'fade');
+    // montante de suministro y ramales por piso
+    const riser = [v3(1.2, .2, D / 2 - .2), v3(1.2, NF * FH - .3, D / 2 - .2)];
+    ctx.add(K.tube(riser, .06, M.std(0x2f8fd4)), 1, 'grow', { axis: 'y' });
+    ctx.add(K.flow(riser, { n: 40, spread: .03, speed: 1.3, color: 0x7fd6ff, size: .1 }), 1, 'fade');
+    for (let f = 0; f < NF; f++) {
+      const y = f * FH + .9, br = [v3(1.2, y, D / 2 - .2), v3(1.2, y, -.6), v3(-.8, y, -.6)];
+      ctx.add(K.tube(br, .04, M.std(0x2f8fd4)), 1, 'grow');
+      ctx.add(K.flow(br, { n: 22, spread: .02, speed: 1, color: 0x7fd6ff, size: .08 }), 1, 'fade');
+      ctx.add(K.box(.5, .25, .35, M.std(0xe8eef0), -.8, f * FH + .55, -.6), 1, 'pop');
+      // desagüe del aparato a la columna sanitaria
+      const dr = [v3(-.8, f * FH + .5, -.6), v3(-.8, f * FH + .25, -1.1), v3(-1.5, f * FH + .2, -1.1)];
+      ctx.add(K.tube(dr, .05, M.std(0x8a6a4a)), 2, 'grow');
+      ctx.add(K.flow(dr, { n: 14, spread: .02, speed: .8, color: 0xc9853a, size: .09 }), 2, 'fade');
+    }
+    ctx.add(K.tag('Agua potable', { pos: [1.2, NF * FH + .1, D / 2 - .2], h: .3 }), 1, 'fade');
+    // columna sanitaria con ventilación
+    const stack = [v3(-1.5, NF * FH + .6, -1.1), v3(-1.5, -.9, -1.1), v3(-1.5, -1, 4)];
+    ctx.add(K.tube(stack, .09, M.std(0x8a6a4a)), 2, 'grow');
+    ctx.add(K.flow([v3(-1.5, NF * FH - .4, -1.1), v3(-1.5, -.9, -1.1), v3(-1.5, -1, 4), v3(5, -1.2, 4)], { n: 70, spread: .05, speed: 1.4, color: 0xc9853a }), 2, 'fade');
+    ctx.add(K.tag('Ventilación', { pos: [-1.5, NF * FH + .7, -1.1], h: .28 }), 2, 'fade');
+    ctx.add(K.tag('Alcantarillado sanitario', { pos: [4.5, -.7, 4], h: .3, color: '#ffb454' }), 2, 'fade');
+    // aguas lluvias
+    const roofY = NF * FH + .12, gut = [v3(-W / 2, roofY, D / 2 + .1), v3(W / 2, roofY, D / 2 + .1)];
+    ctx.add(K.tube(gut, .07, M.steel(0xb0bec5)), 3, 'grow', { axis: 'x' });
+    const down = [v3(W / 2 + .1, roofY, D / 2 + .1), v3(W / 2 + .1, .1, D / 2 + .1), v3(W / 2 + .1, -.4, 2.9), v3(W / 2 + .1, -.6, 2.9)];
+    ctx.add(K.tube(down, .07, M.steel(0xb0bec5)), 3, 'grow');
+    ctx.add(K.rain({ w: 6, d: 5, top: NF * FH + 4, n: 220, floor: () => roofY }), 3, 'fade');
+    ctx.add(K.flow([...gut, ...down.slice(1)], { n: 60, spread: .04, speed: 1.6 }), 3, 'fade');
+    ctx.add(K.tag('Red pluvial', { pos: [W / 2 + .4, -.2, 2.9], h: .3 }), 3, 'fade');
+    return { legend: () => [['#7fd6ff', 'Agua potable'], ['#c9853a', 'Aguas residuales'], ['#c9fbf6', 'Aguas lluvias']],
+      stats: s => [['Pisos', '3'], ['Aparatos', '3 por piso'], ['Redes separadas', s >= 3 ? 'Sanitaria y pluvial' : 'Sanitaria']] };
+  });
 })();
