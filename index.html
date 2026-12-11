@@ -349,14 +349,14 @@ html.intro-on{overflow:hidden}
     <path class="dw" style="--d:2.0s;--t:1s" pathLength="1" d="M555 118C575 205 640 268 700 333C765 402 790 470 790 545A235 235 0 0 1 320 545C320 470 345 402 410 333C470 268 535 205 555 118Z" stroke-width="5" opacity=".85"/>
     <path class="dw" style="--d:2.25s;--t:1s" pathLength="1" d="M555 202C585 262 640 322 690 390A205 205 0 1 1 420 390C470 322 525 262 555 202Z" stroke-width="5" opacity=".85"/>
     <circle class="dw" style="--d:2.4s;--t:.9s" pathLength="1" cx="555" cy="545" r="200" stroke-width="4" opacity=".55" transform="rotate(-90 555 545)"/>
-    <circle class="dw" style="--d:2.5s;--t:.8s" pathLength="1" cx="680" cy="462" r="88" stroke-width="2" opacity=".45"/>
+    <circle class="dw" style="--d:2.5s;--t:.8s" pathLength="1" cx="690" cy="461" r="82" stroke-width="2" opacity=".45"/>
   </g>
   <g fill="none" stroke="#dffffb" stroke-width="2.6" opacity=".9"><path class="dw" style="--d:2.5s;--t:0.45s" pathLength="1" d="M543 357L695 357"/><path class="fd" style="--d:2.85s" d="M684.9 361.3L695 357L684.9 352.7M553.1 352.7L543 357L553.1 361.3"/><path class="dw" style="--d:2.4s;--t:.3s" pathLength="1" d="M543 340V385M695 340V385"/><path class="dw" style="--d:3.4s;--t:.4s" pathLength="1" d="M622 640V700M612 660H632"/></g>
   
   <g fill="none" stroke="#dffffb" stroke-width="7" stroke-linejoin="round" class="letters">
     <path class="dw" style="--d:2.7s;--t:1.1s" pathLength="1" d="M330 675L457 412Q490 372 523 412L655 675H585L561 605H419L395 675Z"/>
     <path class="dw" style="--d:3.0s;--t:.6s" pathLength="1" d="M440 555L490 465L540 555Z"/>
-    <path class="dw" style="--d:2.95s;--t:1.1s" pathLength="1" d="M540 395H683C738 395 772 428 772 462C772 497 742 525 702 528L780 675H708L632 528H600L577 480H683C705 480 720 473 720 462C720 451 705 445 683 445H565Z"/>
+    <path class="dw" style="--d:2.95s;--t:1.1s" pathLength="1" d="M540 392H686C738 392 771 423 771 461C771 494 750 517 718 525L780 675H710L626 526H688C708 526 722 508 722 486C722 463 708 446 688 446H565Z"/>
   </g>
 </svg>
   <div class="intro-name">Alejandra Roldán</div>
@@ -365,16 +365,26 @@ html.intro-on{overflow:hidden}
 </div>
 <script>
 (function(){
-  var el=document.getElementById('intro');
+  var tpl=document.getElementById('intro'); var html=tpl.outerHTML;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){
+    var old=document.getElementById('intro'); if(old) old.remove();
+    var wrap=document.createElement('div'); wrap.innerHTML=html; var el=wrap.firstElementChild;
+    document.body.insertBefore(el, document.body.firstChild);
+    document.documentElement.classList.add('intro-on');
+    var done=false, t;
+    function end(){ if(done)return; done=true; clearTimeout(t); removeEventListener('keydown',key);
+      try{sessionStorage.setItem('introVista','1')}catch(e){}
+      el.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(function(){el.remove()},1000); }
+    function key(e){ if(e.key==='Escape'||e.key===' ') end(); }
+    el.addEventListener('click',end); addEventListener('keydown',key);
+    t=setTimeout(end,5200);
+  }
+  window.playIntro=play;
   var seen=false; try{seen=sessionStorage.getItem('introVista')==='1'}catch(e){}
-  if(reduce||seen){el.remove();return}
-  document.documentElement.classList.add('intro-on');
-  var done=false;
-  function end(){ if(done)return; done=true; try{sessionStorage.setItem('introVista','1')}catch(e){}
-    el.classList.add('out'); document.documentElement.classList.remove('intro-on'); setTimeout(function(){el.remove()},1000); }
-  el.addEventListener('click',end); addEventListener('keydown',function(e){if(e.key==='Escape'||e.key===' ')end()});
-  setTimeout(end,5200);
+  if(reduce||seen) tpl.remove(); else { tpl.remove(); play(); }
+  // clic en el logo del encabezado: vuelve arriba y repite la construcción del imagotipo
+  document.addEventListener('click',function(e){ var a=e.target.closest('#nav .logo'); if(!a)return; e.preventDefault(); scrollTo({top:0}); play(); });
 })();
 </script>
 <div class="cursor" id="cursor" style="opacity:0"></div>
@@ -383,7 +393,7 @@ html.intro-on{overflow:hidden}
 <nav id="nav">
   <div class="wrap">
     <a href="#hero" class="logo">
-      <svg class="drop" viewBox="275 36 560 784" aria-hidden="true"><path d="M555 50C575 150 650 230 720 300C790 370 815 460 815 545A260 260 0 0 1 295 545C295 460 320 370 390 300C460 230 535 150 555 50Z" fill="#1fbfbf"/><path d="M555 118C575 205 640 268 700 333C765 402 790 470 790 545A235 235 0 0 1 320 545C320 470 345 402 410 333C470 268 535 205 555 118Z" fill="none" stroke="#dffffb" stroke-width="10" opacity=".7"/><path d="M555 202C585 262 640 322 690 390A205 205 0 1 1 420 390C470 322 525 262 555 202Z" fill="none" stroke="#dffffb" stroke-width="8" opacity=".55"/><g fill="none" stroke="#dffffb" stroke-width="20" stroke-linejoin="round"><path pathLength="1" d="M330 675L457 412Q490 372 523 412L655 675H585L561 605H419L395 675Z"/><path pathLength="1" d="M440 555L490 465L540 555Z"/><path pathLength="1" d="M540 395H683C738 395 772 428 772 462C772 497 742 525 702 528L780 675H708L632 528H600L577 480H683C705 480 720 473 720 462C720 451 705 445 683 445H565Z"/></g></svg>
+      <svg class="drop" viewBox="275 36 560 784" aria-hidden="true"><path d="M555 50C575 150 650 230 720 300C790 370 815 460 815 545A260 260 0 0 1 295 545C295 460 320 370 390 300C460 230 535 150 555 50Z" fill="#1fbfbf"/><path d="M555 118C575 205 640 268 700 333C765 402 790 470 790 545A235 235 0 0 1 320 545C320 470 345 402 410 333C470 268 535 205 555 118Z" fill="none" stroke="#dffffb" stroke-width="10" opacity=".7"/><path d="M555 202C585 262 640 322 690 390A205 205 0 1 1 420 390C470 322 525 262 555 202Z" fill="none" stroke="#dffffb" stroke-width="8" opacity=".55"/><g fill="none" stroke="#dffffb" stroke-width="20" stroke-linejoin="round"><path pathLength="1" d="M330 675L457 412Q490 372 523 412L655 675H585L561 605H419L395 675Z"/><path pathLength="1" d="M440 555L490 465L540 555Z"/><path pathLength="1" d="M540 392H686C738 392 771 423 771 461C771 494 750 517 718 525L780 675H710L626 526H688C708 526 722 508 722 486C722 463 708 446 688 446H565Z"/></g></svg>
       <span>Alejandra Roldán<small>Ingeniería hídrica</small></span>
     </a>
     <div class="navlinks" id="navlinks">
