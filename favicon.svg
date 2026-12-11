@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9fbf6"/><stop offset="1" stop-color="#2fd4d0"/></linearGradient></defs>
-  <rect width="64" height="64" rx="14" fill="#03101c"/>
-  <path d="M32 7C32 7 13 28 13 40a19 19 0 0 0 38 0C51 28 32 7 32 7z" fill="url(#g)"/>
-  <text x="32" y="47" text-anchor="middle" font-family="Georgia,serif" font-size="17" font-weight="700" fill="#03101c">AR</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 38 780 780">
+  <path d="M555 50C575 150 650 230 720 300C790 370 815 460 815 545A260 260 0 0 1 295 545C295 460 320 370 390 300C460 230 535 150 555 50Z" fill="#1fbfbf"/>
+  <path d="M555 118C575 205 640 268 700 333C765 402 790 470 790 545A235 235 0 0 1 320 545C320 470 345 402 410 333C470 268 535 205 555 118Z" fill="none" stroke="#dffffb" stroke-width="14" opacity=".85"/>
+  <g fill="none" stroke="#dffffb" stroke-width="30" stroke-linejoin="round"><path pathLength="1" d="M330 675L457 412Q490 372 523 412L655 675H585L561 605H419L395 675Z"/><path pathLength="1" d="M440 555L490 465L540 555Z"/><path pathLength="1" d="M540 395H683C738 395 772 428 772 462C772 497 742 525 702 528L780 675H708L632 528H600L577 480H683C705 480 720 473 720 462C720 451 705 445 683 445H565Z"/></g>
 </svg>
